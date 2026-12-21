@@ -10,33 +10,272 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcceptInvitationRouteImport } from './routes/accept-invitation'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as SuperAdminRouteImport } from './routes/super-admin'
+import { Route as OwnerIndexRouteImport } from './routes/owner/index'
+import { Route as OwnerBranchesRouteImport } from './routes/owner/branches'
+import { Route as OwnerDashboardRouteImport } from './routes/owner/dashboard'
+import { Route as OwnerSettingsRouteImport } from './routes/owner/settings'
+import { Route as OwnerStaffRouteImport } from './routes/owner/staff'
+import { Route as SuperAdminIndexRouteImport } from './routes/super-admin/index'
+import { Route as SuperAdminDashboardRouteImport } from './routes/super-admin/dashboard'
+import { Route as SuperAdminUsersRouteImport } from './routes/super-admin/users'
+import { Route as ApiAdminRestaurantsRouteImport } from './routes/api/admin/restaurants'
+import { Route as ApiBranchesIndexRouteImport } from './routes/api/branches/index'
+import { Route as ApiInvitationsIndexRouteImport } from './routes/api/invitations/index'
+import { Route as SuperAdminRestaurantsIndexRouteImport } from './routes/super-admin/restaurants/index'
+import { Route as SuperAdminRestaurantsRestaurantIdRouteImport } from './routes/super-admin/restaurants/$restaurantId'
+import { Route as SuperAdminRestaurantsNewRouteImport } from './routes/super-admin/restaurants/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcceptInvitationRoute = AcceptInvitationRouteImport.update({
+  id: '/accept-invitation',
+  path: '/accept-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuperAdminRoute = SuperAdminRouteImport.update({
+  id: '/super-admin',
+  path: '/super-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerIndexRoute = OwnerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerBranchesRoute = OwnerBranchesRouteImport.update({
+  id: '/branches',
+  path: '/branches',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerDashboardRoute = OwnerDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerSettingsRoute = OwnerSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerStaffRoute = OwnerStaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminDashboardRoute = SuperAdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminUsersRoute = SuperAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const ApiAdminRestaurantsRoute = ApiAdminRestaurantsRouteImport.update({
+  id: '/api/admin/restaurants',
+  path: '/api/admin/restaurants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBranchesIndexRoute = ApiBranchesIndexRouteImport.update({
+  id: '/api/branches/',
+  path: '/api/branches/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInvitationsIndexRoute = ApiInvitationsIndexRouteImport.update({
+  id: '/api/invitations/',
+  path: '/api/invitations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuperAdminRestaurantsIndexRoute =
+  SuperAdminRestaurantsIndexRouteImport.update({
+    id: '/restaurants/',
+    path: '/restaurants/',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
+const SuperAdminRestaurantsRestaurantIdRoute =
+  SuperAdminRestaurantsRestaurantIdRouteImport.update({
+    id: '/restaurants/$restaurantId',
+    path: '/restaurants/$restaurantId',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
+const SuperAdminRestaurantsNewRoute =
+  SuperAdminRestaurantsNewRouteImport.update({
+    id: '/restaurants/new',
+    path: '/restaurants/new',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accept-invitation': typeof AcceptInvitationRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/owner': typeof OwnerRouteWithChildren
+  '/super-admin': typeof SuperAdminRouteWithChildren
+  '/owner/branches': typeof OwnerBranchesRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/settings': typeof OwnerSettingsRoute
+  '/owner/staff': typeof OwnerStaffRoute
+  '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/owner/': typeof OwnerIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
+  '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
+  '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/branches/': typeof ApiBranchesIndexRoute
+  '/api/invitations/': typeof ApiInvitationsIndexRoute
+  '/super-admin/restaurants/': typeof SuperAdminRestaurantsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accept-invitation': typeof AcceptInvitationRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/owner/branches': typeof OwnerBranchesRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/settings': typeof OwnerSettingsRoute
+  '/owner/staff': typeof OwnerStaffRoute
+  '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/owner': typeof OwnerIndexRoute
+  '/super-admin': typeof SuperAdminIndexRoute
+  '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
+  '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/branches': typeof ApiBranchesIndexRoute
+  '/api/invitations': typeof ApiInvitationsIndexRoute
+  '/super-admin/restaurants': typeof SuperAdminRestaurantsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accept-invitation': typeof AcceptInvitationRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/owner': typeof OwnerRouteWithChildren
+  '/super-admin': typeof SuperAdminRouteWithChildren
+  '/owner/branches': typeof OwnerBranchesRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/settings': typeof OwnerSettingsRoute
+  '/owner/staff': typeof OwnerStaffRoute
+  '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/owner/': typeof OwnerIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
+  '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
+  '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/branches/': typeof ApiBranchesIndexRoute
+  '/api/invitations/': typeof ApiInvitationsIndexRoute
+  '/super-admin/restaurants/': typeof SuperAdminRestaurantsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accept-invitation'
+    | '/forgot-password'
+    | '/login'
+    | '/owner'
+    | '/super-admin'
+    | '/owner/branches'
+    | '/owner/dashboard'
+    | '/owner/settings'
+    | '/owner/staff'
+    | '/super-admin/dashboard'
+    | '/super-admin/users'
+    | '/owner/'
+    | '/super-admin/'
+    | '/api/admin/restaurants'
+    | '/super-admin/restaurants/$restaurantId'
+    | '/super-admin/restaurants/new'
+    | '/api/branches/'
+    | '/api/invitations/'
+    | '/super-admin/restaurants/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accept-invitation'
+    | '/forgot-password'
+    | '/login'
+    | '/owner/branches'
+    | '/owner/dashboard'
+    | '/owner/settings'
+    | '/owner/staff'
+    | '/super-admin/dashboard'
+    | '/super-admin/users'
+    | '/owner'
+    | '/super-admin'
+    | '/api/admin/restaurants'
+    | '/super-admin/restaurants/$restaurantId'
+    | '/super-admin/restaurants/new'
+    | '/api/branches'
+    | '/api/invitations'
+    | '/super-admin/restaurants'
+  id:
+    | '__root__'
+    | '/'
+    | '/accept-invitation'
+    | '/forgot-password'
+    | '/login'
+    | '/owner'
+    | '/super-admin'
+    | '/owner/branches'
+    | '/owner/dashboard'
+    | '/owner/settings'
+    | '/owner/staff'
+    | '/super-admin/dashboard'
+    | '/super-admin/users'
+    | '/owner/'
+    | '/super-admin/'
+    | '/api/admin/restaurants'
+    | '/super-admin/restaurants/$restaurantId'
+    | '/super-admin/restaurants/new'
+    | '/api/branches/'
+    | '/api/invitations/'
+    | '/super-admin/restaurants/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcceptInvitationRoute: typeof AcceptInvitationRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  OwnerRoute: typeof OwnerRouteWithChildren
+  SuperAdminRoute: typeof SuperAdminRouteWithChildren
+  ApiAdminRestaurantsRoute: typeof ApiAdminRestaurantsRoute
+  ApiBranchesIndexRoute: typeof ApiBranchesIndexRoute
+  ApiInvitationsIndexRoute: typeof ApiInvitationsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +287,193 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accept-invitation': {
+      id: '/accept-invitation'
+      path: '/accept-invitation'
+      fullPath: '/accept-invitation'
+      preLoaderRoute: typeof AcceptInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/super-admin': {
+      id: '/super-admin'
+      path: '/super-admin'
+      fullPath: '/super-admin'
+      preLoaderRoute: typeof SuperAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner/': {
+      id: '/owner/'
+      path: '/'
+      fullPath: '/owner/'
+      preLoaderRoute: typeof OwnerIndexRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/branches': {
+      id: '/owner/branches'
+      path: '/branches'
+      fullPath: '/owner/branches'
+      preLoaderRoute: typeof OwnerBranchesRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/dashboard': {
+      id: '/owner/dashboard'
+      path: '/dashboard'
+      fullPath: '/owner/dashboard'
+      preLoaderRoute: typeof OwnerDashboardRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/settings': {
+      id: '/owner/settings'
+      path: '/settings'
+      fullPath: '/owner/settings'
+      preLoaderRoute: typeof OwnerSettingsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/staff': {
+      id: '/owner/staff'
+      path: '/staff'
+      fullPath: '/owner/staff'
+      preLoaderRoute: typeof OwnerStaffRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/super-admin/': {
+      id: '/super-admin/'
+      path: '/'
+      fullPath: '/super-admin/'
+      preLoaderRoute: typeof SuperAdminIndexRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/dashboard': {
+      id: '/super-admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/super-admin/dashboard'
+      preLoaderRoute: typeof SuperAdminDashboardRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/users': {
+      id: '/super-admin/users'
+      path: '/users'
+      fullPath: '/super-admin/users'
+      preLoaderRoute: typeof SuperAdminUsersRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/api/admin/restaurants': {
+      id: '/api/admin/restaurants'
+      path: '/api/admin/restaurants'
+      fullPath: '/api/admin/restaurants'
+      preLoaderRoute: typeof ApiAdminRestaurantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/branches/': {
+      id: '/api/branches/'
+      path: '/api/branches'
+      fullPath: '/api/branches/'
+      preLoaderRoute: typeof ApiBranchesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/invitations/': {
+      id: '/api/invitations/'
+      path: '/api/invitations'
+      fullPath: '/api/invitations/'
+      preLoaderRoute: typeof ApiInvitationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/super-admin/restaurants/': {
+      id: '/super-admin/restaurants/'
+      path: '/restaurants'
+      fullPath: '/super-admin/restaurants/'
+      preLoaderRoute: typeof SuperAdminRestaurantsIndexRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/restaurants/$restaurantId': {
+      id: '/super-admin/restaurants/$restaurantId'
+      path: '/restaurants/$restaurantId'
+      fullPath: '/super-admin/restaurants/$restaurantId'
+      preLoaderRoute: typeof SuperAdminRestaurantsRestaurantIdRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/restaurants/new': {
+      id: '/super-admin/restaurants/new'
+      path: '/restaurants/new'
+      fullPath: '/super-admin/restaurants/new'
+      preLoaderRoute: typeof SuperAdminRestaurantsNewRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
   }
 }
 
+interface OwnerRouteChildren {
+  OwnerBranchesRoute: typeof OwnerBranchesRoute
+  OwnerDashboardRoute: typeof OwnerDashboardRoute
+  OwnerSettingsRoute: typeof OwnerSettingsRoute
+  OwnerStaffRoute: typeof OwnerStaffRoute
+  OwnerIndexRoute: typeof OwnerIndexRoute
+}
+
+const OwnerRouteChildren: OwnerRouteChildren = {
+  OwnerBranchesRoute: OwnerBranchesRoute,
+  OwnerDashboardRoute: OwnerDashboardRoute,
+  OwnerSettingsRoute: OwnerSettingsRoute,
+  OwnerStaffRoute: OwnerStaffRoute,
+  OwnerIndexRoute: OwnerIndexRoute,
+}
+
+const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
+
+interface SuperAdminRouteChildren {
+  SuperAdminDashboardRoute: typeof SuperAdminDashboardRoute
+  SuperAdminUsersRoute: typeof SuperAdminUsersRoute
+  SuperAdminIndexRoute: typeof SuperAdminIndexRoute
+  SuperAdminRestaurantsRestaurantIdRoute: typeof SuperAdminRestaurantsRestaurantIdRoute
+  SuperAdminRestaurantsNewRoute: typeof SuperAdminRestaurantsNewRoute
+  SuperAdminRestaurantsIndexRoute: typeof SuperAdminRestaurantsIndexRoute
+}
+
+const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminDashboardRoute: SuperAdminDashboardRoute,
+  SuperAdminUsersRoute: SuperAdminUsersRoute,
+  SuperAdminIndexRoute: SuperAdminIndexRoute,
+  SuperAdminRestaurantsRestaurantIdRoute:
+    SuperAdminRestaurantsRestaurantIdRoute,
+  SuperAdminRestaurantsNewRoute: SuperAdminRestaurantsNewRoute,
+  SuperAdminRestaurantsIndexRoute: SuperAdminRestaurantsIndexRoute,
+}
+
+const SuperAdminRouteWithChildren = SuperAdminRoute._addFileChildren(
+  SuperAdminRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcceptInvitationRoute: AcceptInvitationRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  OwnerRoute: OwnerRouteWithChildren,
+  SuperAdminRoute: SuperAdminRouteWithChildren,
+  ApiAdminRestaurantsRoute: ApiAdminRestaurantsRoute,
+  ApiBranchesIndexRoute: ApiBranchesIndexRoute,
+  ApiInvitationsIndexRoute: ApiInvitationsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
