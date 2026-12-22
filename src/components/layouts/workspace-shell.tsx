@@ -1,11 +1,14 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   Building2,
+  ChefHat,
   LayoutDashboard,
   LogOut,
   Menu,
   PlusCircle,
+  QrCode,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Store,
   Users,
@@ -38,6 +41,9 @@ export const SUPER_ADMIN_NAV: NavItem[] = [
 export const OWNER_NAV: NavItem[] = [
   { label: "Overview", to: "/owner/dashboard", icon: LayoutDashboard, exact: true },
   { label: "Branches", to: "/owner/branches", icon: Building2, exact: true },
+  { label: "Menu Management", to: "/owner/menu", icon: ChefHat },
+  { label: "Tables & QR", to: "/owner/tables", icon: QrCode, exact: true },
+  { label: "Session Approvals", to: "/owner/approvals", icon: ShieldAlert, exact: true },
   { label: "Team & Invitations", to: "/owner/staff", icon: Users, exact: true },
   { label: "Settings", to: "/owner/settings", icon: Settings, exact: true },
 ];
@@ -45,7 +51,7 @@ export const OWNER_NAV: NavItem[] = [
 interface WorkspaceShellProps {
   workspaceTitle: string;
   workspaceSubtitle: string;
-  roleBadge: "super_admin" | "owner" | "manager";
+  roleBadge: "super_admin" | "owner" | "manager" | "staff";
   restaurantStatus?: RestaurantStatus | undefined;
   userFullName: string;
   userEmail: string;
@@ -294,7 +300,7 @@ export function OwnerGuard({ children }: { children: ReactNode }) {
   }
 
   const primaryMembership = viewer.data.memberships.find(
-    (m) => m.role === "owner" || m.role === "manager",
+    (m) => m.role === "owner" || m.role === "manager" || m.role === "staff",
   );
 
   if (!primaryMembership) {
@@ -313,16 +319,26 @@ export function OwnerGuard({ children }: { children: ReactNode }) {
   }
 
   const isSuspended = primaryMembership.restaurant.status !== "active";
+  const navItems =
+    primaryMembership.role === "staff"
+      ? OWNER_NAV.filter((item) => item.to === "/owner/approvals" || item.to === "/owner/settings")
+      : OWNER_NAV;
 
   return (
     <WorkspaceShell
       workspaceTitle={primaryMembership.restaurant.name}
       workspaceSubtitle={`/${primaryMembership.restaurant.slug}`}
-      roleBadge={primaryMembership.role === "owner" ? "owner" : "manager"}
+      roleBadge={
+        primaryMembership.role === "owner"
+          ? "owner"
+          : primaryMembership.role === "manager"
+            ? "manager"
+            : "staff"
+      }
       restaurantStatus={primaryMembership.restaurant.status}
       userFullName={viewer.data.user.fullName}
       userEmail={viewer.data.user.email}
-      navItems={OWNER_NAV}
+      navItems={navItems}
     >
       {isSuspended ? (
         <div className="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">

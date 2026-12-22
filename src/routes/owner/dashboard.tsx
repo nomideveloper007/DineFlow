@@ -7,8 +7,11 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
+  QrCode,
   Settings,
+  ShieldAlert,
   Users,
+  Utensils,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +23,7 @@ import {
 } from "@/components/shared/page-states";
 import { RoleBadge, StatusBadge } from "@/components/shared/status-badge";
 import { getOwnerWorkspaceFn } from "@/modules/memberships/membership.functions";
+import { getRestaurantTableOverviewFn } from "@/modules/tables/table.functions";
 
 export const Route = createFileRoute("/owner/dashboard")({
   head: () => ({
@@ -32,6 +36,16 @@ function OwnerDashboardScreen() {
   const workspaceQuery = useQuery({
     queryKey: ["dineflow", "owner", "workspace"],
     queryFn: () => getOwnerWorkspaceFn({ data: {} }),
+  });
+
+  const restaurantId = workspaceQuery.data?.ok
+    ? workspaceQuery.data.data.membership.restaurantId
+    : "";
+
+  const tableOverviewQuery = useQuery({
+    queryKey: ["dineflow", "owner", "table-overview", restaurantId],
+    queryFn: () => getRestaurantTableOverviewFn({ data: { restaurantId } }),
+    enabled: Boolean(restaurantId),
   });
 
   if (workspaceQuery.isLoading) {
@@ -50,6 +64,7 @@ function OwnerDashboardScreen() {
 
   const workspace = workspaceQuery.data.data;
   const { restaurant } = workspace.membership;
+  const tableOverview = tableOverviewQuery.data?.ok ? tableOverviewQuery.data.data : null;
 
   return (
     <div className="space-y-8">
@@ -96,6 +111,69 @@ function OwnerDashboardScreen() {
           icon={Mail}
         />
       </div>
+
+      {/* Table & QR Operations Overview — Real Database Aggregates */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold text-foreground">
+              Tables, QR Codes &amp; Guest Sessions
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Live table inventory, active QR token coverage, and staff verification queue
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/owner/approvals">Review Approvals</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link to="/owner/tables">Manage Tables &amp; QR</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label="Total Tables"
+            value={tableOverview ? tableOverview.totalTables : "—"}
+            hint={
+              tableOverview
+                ? `${tableOverview.activeTables} active · ${tableOverview.inactiveTables} inactive`
+                : "Loading table counts..."
+            }
+            icon={Utensils}
+          />
+          <StatCard
+            label="Active QR Codes"
+            value={tableOverview ? tableOverview.tablesWithActiveQr : "—"}
+            hint={
+              tableOverview
+                ? `${tableOverview.tablesWithoutQr} tables without QR`
+                : "Loading QR coverage..."
+            }
+            icon={QrCode}
+            accentClassName="bg-blue-50 text-blue-600"
+          />
+          <StatCard
+            label="Active Guest Sessions"
+            value={tableOverview ? tableOverview.activeGuestSessions : "—"}
+            hint="Verified dining sessions"
+            icon={CheckCircle2}
+            accentClassName="bg-emerald-50 text-emerald-600"
+          />
+          <StatCard
+            label="Pending Staff Approvals"
+            value={tableOverview ? tableOverview.pendingStaffApprovals : "—"}
+            hint="Flagged sessions awaiting review"
+            icon={ShieldAlert}
+            accentClassName={
+              tableOverview && tableOverview.pendingStaffApprovals > 0
+                ? "bg-amber-50 text-amber-600"
+                : "bg-slate-100 text-slate-600"
+            }
+          />
+        </div>
+      </section>
 
       {/* Quick Entry Points */}
       <div className="grid gap-4 sm:grid-cols-3">

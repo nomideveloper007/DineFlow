@@ -116,6 +116,41 @@ export function toPublicError(error: unknown): PublicErrorPayload {
           statusCode: 409,
         };
       }
+      if (/restaurant_tables_branch_number_uniq/i.test(rawMessage)) {
+        return {
+          code: "CONFLICT",
+          message: "A table with this number already exists in the selected branch.",
+          statusCode: 409,
+        };
+      }
+      if (/qr_tokens_one_active_per_table_uniq/i.test(rawMessage)) {
+        return {
+          code: "CONFLICT",
+          message: "An active QR code already exists for this table.",
+          statusCode: 409,
+        };
+      }
+      if (/menu_categories_restaurant_name_active_uniq/i.test(rawMessage)) {
+        return {
+          code: "CONFLICT",
+          message: "A menu category with this name already exists.",
+          statusCode: 409,
+        };
+      }
+      if (/item_variants_item_name_active_uniq/i.test(rawMessage)) {
+        return {
+          code: "CONFLICT",
+          message: "An active variant with this name already exists for this menu item.",
+          statusCode: 409,
+        };
+      }
+      if (/modifier_options_group_name_active_uniq/i.test(rawMessage)) {
+        return {
+          code: "CONFLICT",
+          message: "An active option with this name already exists in this modifier group.",
+          statusCode: 409,
+        };
+      }
       return {
         code: "CONFLICT",
         message: "A record with these unique details already exists.",

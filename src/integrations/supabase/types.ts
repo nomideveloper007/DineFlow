@@ -50,6 +50,292 @@ export type Database = {
           },
         ];
       };
+      branch_menu_item_availability: {
+        Row: {
+          branch_id: string;
+          id: string;
+          is_available: boolean;
+          menu_item_id: string;
+          restaurant_id: string;
+          unavailable_reason: string | null;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          id?: string;
+          is_available?: boolean;
+          menu_item_id: string;
+          restaurant_id: string;
+          unavailable_reason?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          branch_id?: string;
+          id?: string;
+          is_available?: boolean;
+          menu_item_id?: string;
+          restaurant_id?: string;
+          unavailable_reason?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [];
+      };
+      item_variants: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          menu_item_id: string;
+          name: string;
+          price: number;
+          restaurant_id: string;
+          sku: string | null;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          menu_item_id: string;
+          name: string;
+          price: number;
+          restaurant_id: string;
+          sku?: string | null;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          menu_item_id?: string;
+          name?: string;
+          price?: number;
+          restaurant_id?: string;
+          sku?: string | null;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      menu_categories: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          description: string | null;
+          id: string;
+          image_url: string | null;
+          is_active: boolean;
+          name: string;
+          restaurant_id: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          name: string;
+          restaurant_id: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          name?: string;
+          restaurant_id?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      menu_item_modifier_groups: {
+        Row: {
+          created_at: string;
+          id: string;
+          menu_item_id: string;
+          modifier_group_id: string;
+          restaurant_id: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          menu_item_id: string;
+          modifier_group_id: string;
+          restaurant_id: string;
+          sort_order?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          menu_item_id?: string;
+          modifier_group_id?: string;
+          restaurant_id?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      menu_items: {
+        Row: {
+          archived_at: string | null;
+          base_price: number;
+          category_id: string;
+          created_at: string;
+          description: string | null;
+          dietary_labels: string[];
+          id: string;
+          image_url: string | null;
+          is_active: boolean;
+          name: string;
+          preparation_time_minutes: number;
+          pricing_mode: string;
+          restaurant_id: string;
+          short_description: string | null;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          base_price?: number;
+          category_id: string;
+          created_at?: string;
+          description?: string | null;
+          dietary_labels?: string[];
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          name: string;
+          preparation_time_minutes?: number;
+          pricing_mode?: string;
+          restaurant_id: string;
+          short_description?: string | null;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          base_price?: number;
+          category_id?: string;
+          created_at?: string;
+          description?: string | null;
+          dietary_labels?: string[];
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          name?: string;
+          preparation_time_minutes?: number;
+          pricing_mode?: string;
+          restaurant_id?: string;
+          short_description?: string | null;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      modifier_groups: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          is_required: boolean;
+          max_selections: number;
+          min_selections: number;
+          name: string;
+          restaurant_id: string;
+          selection_type: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          is_required?: boolean;
+          max_selections?: number;
+          min_selections?: number;
+          name: string;
+          restaurant_id: string;
+          selection_type?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          is_required?: boolean;
+          max_selections?: number;
+          min_selections?: number;
+          name?: string;
+          restaurant_id?: string;
+          selection_type?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      modifier_options: {
+        Row: {
+          additional_price: number;
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          modifier_group_id: string;
+          name: string;
+          restaurant_id: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          additional_price?: number;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          modifier_group_id: string;
+          name: string;
+          restaurant_id: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          additional_price?: number;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          modifier_group_id?: string;
+          name?: string;
+          restaurant_id?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       branches: {
         Row: {
           address: string | null;
@@ -100,6 +386,294 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      customer_sessions: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          branch_id: string;
+          client_fingerprint_hash: string | null;
+          created_at: string;
+          decision_note: string | null;
+          expires_at: string;
+          id: string;
+          ip_hash: string | null;
+          last_activity_at: string;
+          qr_token_id: string;
+          rejected_at: string | null;
+          rejected_by: string | null;
+          restaurant_id: string;
+          risk_reasons: NonNullable<Json>;
+          risk_score: number;
+          session_token_hash: string;
+          status: string;
+          table_id: string;
+          user_agent: string | null;
+          verification_status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          branch_id: string;
+          client_fingerprint_hash?: string | null;
+          created_at?: string;
+          decision_note?: string | null;
+          expires_at: string;
+          id?: string;
+          ip_hash?: string | null;
+          last_activity_at?: string;
+          qr_token_id: string;
+          rejected_at?: string | null;
+          rejected_by?: string | null;
+          restaurant_id: string;
+          risk_reasons?: NonNullable<Json>;
+          risk_score?: number;
+          session_token_hash: string;
+          status?: string;
+          table_id: string;
+          user_agent?: string | null;
+          verification_status?: string;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          branch_id?: string;
+          client_fingerprint_hash?: string | null;
+          created_at?: string;
+          decision_note?: string | null;
+          expires_at?: string;
+          id?: string;
+          ip_hash?: string | null;
+          last_activity_at?: string;
+          qr_token_id?: string;
+          rejected_at?: string | null;
+          rejected_by?: string | null;
+          restaurant_id?: string;
+          risk_reasons?: NonNullable<Json>;
+          risk_score?: number;
+          session_token_hash?: string;
+          status?: string;
+          table_id?: string;
+          user_agent?: string | null;
+          verification_status?: string;
+        };
+        Relationships: [];
+      };
+      qr_tokens: {
+        Row: {
+          branch_id: string;
+          created_at: string;
+          created_by: string;
+          expires_at: string | null;
+          id: string;
+          restaurant_id: string;
+          revoked_at: string | null;
+          revoked_by: string | null;
+          status: string;
+          table_id: string;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          created_at?: string;
+          created_by: string;
+          expires_at?: string | null;
+          id?: string;
+          restaurant_id: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          status?: string;
+          table_id: string;
+          token_hash: string;
+        };
+        Update: {
+          branch_id?: string;
+          created_at?: string;
+          created_by?: string;
+          expires_at?: string | null;
+          id?: string;
+          restaurant_id?: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          status?: string;
+          table_id?: string;
+          token_hash?: string;
+        };
+        Relationships: [];
+      };
+      restaurant_tables: {
+        Row: {
+          branch_id: string;
+          capacity: number;
+          created_at: string;
+          display_name: string;
+          id: string;
+          restaurant_id: string;
+          status: string;
+          table_number: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          capacity?: number;
+          created_at?: string;
+          display_name: string;
+          id?: string;
+          restaurant_id: string;
+          status?: string;
+          table_number: string;
+          updated_at?: string;
+        };
+        Update: {
+          branch_id?: string;
+          capacity?: number;
+          created_at?: string;
+          display_name?: string;
+          id?: string;
+          restaurant_id?: string;
+          status?: string;
+          table_number?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      security_events: {
+        Row: {
+          branch_id: string | null;
+          created_at: string;
+          event_type: string;
+          id: string;
+          ip_hash: string | null;
+          metadata: NonNullable<Json>;
+          restaurant_id: string | null;
+          session_id: string | null;
+          severity: string;
+          table_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id?: string | null;
+          created_at?: string;
+          event_type: string;
+          id?: string;
+          ip_hash?: string | null;
+          metadata?: NonNullable<Json>;
+          restaurant_id?: string | null;
+          session_id?: string | null;
+          severity: string;
+          table_id?: string | null;
+        };
+        Update: {
+          branch_id?: string | null;
+          created_at?: string;
+          event_type?: string;
+          id?: string;
+          ip_hash?: string | null;
+          metadata?: NonNullable<Json>;
+          restaurant_id?: string | null;
+          session_id?: string | null;
+          severity?: string;
+          table_id?: string | null;
+        };
+        Relationships: [];
+      };
+      session_verifications: {
+        Row: {
+          accuracy_m: number | null;
+          attempt_number: number;
+          branch_id: string;
+          created_at: string;
+          distance_m: number | null;
+          geofence_radius_m: number;
+          gps_status: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: NonNullable<Json>;
+          restaurant_id: string;
+          result: string;
+          risk_reasons: NonNullable<Json>;
+          risk_score: number;
+          session_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accuracy_m?: number | null;
+          attempt_number?: number;
+          branch_id: string;
+          created_at?: string;
+          distance_m?: number | null;
+          geofence_radius_m: number;
+          gps_status: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: NonNullable<Json>;
+          restaurant_id: string;
+          result: string;
+          risk_reasons?: NonNullable<Json>;
+          risk_score?: number;
+          session_id: string;
+        };
+        Update: {
+          accuracy_m?: number | null;
+          attempt_number?: number;
+          branch_id?: string;
+          created_at?: string;
+          distance_m?: number | null;
+          geofence_radius_m?: number;
+          gps_status?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: NonNullable<Json>;
+          restaurant_id?: string;
+          result?: string;
+          risk_reasons?: NonNullable<Json>;
+          risk_score?: number;
+          session_id?: string;
+        };
+        Relationships: [];
+      };
+      table_session_events: {
+        Row: {
+          actor_id: string | null;
+          branch_id: string;
+          created_at: string;
+          event_type: string;
+          id: string;
+          metadata: NonNullable<Json>;
+          restaurant_id: string;
+          session_id: string | null;
+          table_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id?: string | null;
+          branch_id: string;
+          created_at?: string;
+          event_type: string;
+          id?: string;
+          metadata?: NonNullable<Json>;
+          restaurant_id: string;
+          session_id?: string | null;
+          table_id: string;
+        };
+        Update: {
+          actor_id?: string | null;
+          branch_id?: string;
+          created_at?: string;
+          event_type?: string;
+          id?: string;
+          metadata?: NonNullable<Json>;
+          restaurant_id?: string;
+          session_id?: string | null;
+          table_id?: string;
+        };
+        Relationships: [];
       };
       platform_admin_bootstrap: {
         Row: {
@@ -343,9 +917,36 @@ export type Database = {
         Returns: boolean;
       };
       is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      regenerate_table_qr_token: {
+        Args: {
+          p_actor_id: string;
+          p_expires_at?: string | null;
+          p_table_id: string;
+          p_token_hash: string;
+        };
+        Returns: Json;
+      };
+      remove_menu_category: {
+        Args: {
+          p_actor_id: string;
+          p_category_id: string;
+          p_mode?: string;
+          p_target_category_id?: string | null;
+        };
+        Returns: Json;
+      };
       revoke_restaurant_invitation: {
         Args: { p_actor_id: string; p_invitation_id: string };
         Returns: boolean;
+      };
+      staff_decide_customer_session: {
+        Args: {
+          p_actor_id: string;
+          p_decision: string;
+          p_note?: string | null;
+          p_session_id: string;
+        };
+        Returns: Json;
       };
     };
     Enums: {

@@ -12,6 +12,32 @@ export type MembershipStatus = "active" | "inactive";
 
 export type InvitationStatus = "pending" | "accepted" | "revoked" | "expired";
 
+export type TableStatus = "active" | "inactive";
+
+export type QrTokenStatus = "active" | "revoked" | "expired";
+
+export type CustomerSessionStatus =
+  "pending_verification" | "active" | "pending_staff_approval" | "rejected" | "expired" | "revoked";
+
+export type SessionVerificationStatus =
+  "unverified" | "verified" | "failed" | "staff_approved" | "staff_rejected";
+
+export type GpsCheckStatus =
+  | "ok"
+  | "permission_denied"
+  | "position_unavailable"
+  | "timeout"
+  | "poor_accuracy"
+  | "outside_geofence";
+
+export type SecurityEventSeverity = "low" | "medium" | "high" | "critical";
+
+export type MenuPricingMode = "fixed" | "variant";
+
+export type ModifierSelectionType = "single" | "multiple";
+
+export type DietaryLabel = "vegetarian" | "vegan" | "spicy" | "gluten_free" | "contains_nuts";
+
 export interface AuthenticatedUser {
   id: string;
   email: string;

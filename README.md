@@ -5,6 +5,7 @@ Enterprise multi-tenant restaurant onboarding and branch operations platform bui
 ## Phase 1 Setup & Run Commands
 
 1. **Install dependencies**
+
    ```sh
    npm install
    ```
@@ -28,6 +29,7 @@ Enterprise multi-tenant restaurant onboarding and branch operations platform bui
    - Optional RLS verification: `supabase/tests/phase1_rls_smoke.sql`
 
 4. **Start development server**
+
    ```sh
    npm run dev
    ```
