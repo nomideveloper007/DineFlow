@@ -57,9 +57,11 @@ function SubscriptionPlansScreen() {
   const [trialDays, setTrialDays] = useState("14");
   const [graceDays, setGraceDays] = useState("7");
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const openCreate = () => {
+    setFormError(null);
     setEditingPlan(null);
     setCode("");
     setName("");
@@ -77,6 +79,7 @@ function SubscriptionPlansScreen() {
   };
 
   const openEdit = (plan: SubscriptionPlanView) => {
+    setFormError(null);
     setEditingPlan(plan);
     setCode(plan.code);
     setName(plan.name);
@@ -94,6 +97,7 @@ function SubscriptionPlansScreen() {
   };
 
   const handleSave = async () => {
+    setFormError(null);
     setSaving(true);
     try {
       const payload = {
@@ -119,13 +123,18 @@ function SubscriptionPlansScreen() {
         : await createSubscriptionPlanFn({ data: { code: code.trim().toLowerCase(), ...payload } });
 
       if (!res.ok) {
+        setFormError(res.error.message);
         toast.error(res.error.message);
         return;
       }
 
       toast.success(editingPlan ? "Plan updated." : "Subscription plan created.");
       setDialogOpen(false);
-      await queryClient.invalidateQueries({ queryKey: ["dineflow", "super-admin", "plans"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["dineflow", "super-admin", "plans"] }),
+        queryClient.invalidateQueries({ queryKey: ["public-pricing-plans"] }),
+        queryClient.invalidateQueries({ queryKey: ["dineflow", "owner", "subscription"] }),
+      ]);
     } finally {
       setSaving(false);
     }
@@ -140,7 +149,11 @@ function SubscriptionPlansScreen() {
       return;
     }
     toast.success(`${plan.name} ${plan.isActive ? "deactivated" : "activated"}.`);
-    await queryClient.invalidateQueries({ queryKey: ["dineflow", "super-admin", "plans"] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["dineflow", "super-admin", "plans"] }),
+      queryClient.invalidateQueries({ queryKey: ["public-pricing-plans"] }),
+      queryClient.invalidateQueries({ queryKey: ["dineflow", "owner", "subscription"] }),
+    ]);
   };
 
   if (plansQuery.isLoading) return <DashboardLoadingSkeleton />;
@@ -252,6 +265,7 @@ function SubscriptionPlansScreen() {
           </DialogHeader>
 
           <div className="space-y-3 py-2 text-xs">
+            {formError ? <ErrorAlert message={formError} /> : null}
             {!editingPlan ? (
               <div className="space-y-1">
                 <label className="font-semibold">Plan Code *</label>

@@ -1,5 +1,27 @@
 import { z } from "zod";
-import { nonNegativePriceSchema } from "@/lib/validation/price";
+import { centsToNumericPrice, parsePriceToCents } from "@/lib/validation/price";
+
+const subscriptionPlanPriceSchema = z
+  .union([z.number(), z.string()])
+  .transform((val, ctx) => {
+    const str = typeof val === "number" ? String(val) : val.trim();
+    if (!/^\d+(\.\d{1,2})?$/.test(str)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Price must be a non-negative amount with up to 2 decimal places.",
+      });
+      return z.NEVER;
+    }
+    const cents = parsePriceToCents(str);
+    if (cents < 0 || cents > 1_000_000_000) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Plan price must be between 0.00 and 10,000,000.00 PKR.",
+      });
+      return z.NEVER;
+    }
+    return centsToNumericPrice(cents);
+  });
 
 export const subscriptionBillingCycleSchema = z.enum(["monthly", "yearly"]);
 
@@ -34,8 +56,8 @@ export const createSubscriptionPlanSchema = z.object({
     .optional()
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null)),
-  monthlyPricePkr: nonNegativePriceSchema,
-  yearlyPricePkr: nonNegativePriceSchema,
+  monthlyPricePkr: subscriptionPlanPriceSchema,
+  yearlyPricePkr: subscriptionPlanPriceSchema,
   maxBranches: z.number().int().min(1).max(500),
   maxTables: z.number().int().min(1).max(5000),
   maxMenuItems: z.number().int().min(1).max(10000),
@@ -61,8 +83,8 @@ export const updateSubscriptionPlanSchema = z.object({
     .optional()
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null)),
-  monthlyPricePkr: nonNegativePriceSchema.optional(),
-  yearlyPricePkr: nonNegativePriceSchema.optional(),
+  monthlyPricePkr: subscriptionPlanPriceSchema.optional(),
+  yearlyPricePkr: subscriptionPlanPriceSchema.optional(),
   maxBranches: z.number().int().min(1).max(500).optional(),
   maxTables: z.number().int().min(1).max(5000).optional(),
   maxMenuItems: z.number().int().min(1).max(10000).optional(),
@@ -105,7 +127,7 @@ export const submitSubscriptionPaymentSchema = z.object({
   planId: z.string().uuid("Invalid plan ID."),
   billingCycle: subscriptionBillingCycleSchema,
   paymentMethod: subscriptionPaymentMethodSchema,
-  submittedAmountPkr: nonNegativePriceSchema.refine(
+  submittedAmountPkr: subscriptionPlanPriceSchema.refine(
     (v) => v > 0,
     "Submitted payment amount must be greater than zero.",
   ),
@@ -133,7 +155,7 @@ export const reviewSubscriptionPaymentSchema = z
   .object({
     paymentId: z.string().uuid("Invalid payment ID."),
     decision: z.enum(["approved", "rejected"]),
-    verifiedAmountPkr: nonNegativePriceSchema.optional(),
+    verifiedAmountPkr: subscriptionPlanPriceSchema.optional(),
     rejectionReason: z
       .string()
       .trim()

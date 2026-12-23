@@ -181,6 +181,59 @@ function OwnerSubscriptionScreen() {
         </div>
       </div>
 
+      {/* Available Platform Plans (Synced Live with Super Admin) */}
+      {overview.availablePlans.length > 0 ? (
+        <div className="space-y-3">
+          <div>
+            <h2 className="text-sm font-bold text-foreground">Available Subscription Plans</h2>
+            <p className="text-xs text-muted-foreground">
+              Select a plan below to renew or upgrade your restaurant subscription.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {overview.availablePlans.map((plan) => {
+              const isCurrent = overview.plan?.id === plan.id;
+              const isSelected = activePlanId === plan.id;
+              return (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => setSelectedPlanId(plan.id)}
+                  className={`rounded-2xl border p-4 text-left transition ${
+                    isSelected
+                      ? "border-primary bg-accent/40 ring-2 ring-primary/20"
+                      : "border-border bg-card hover:border-slate-300"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-foreground">{plan.name}</span>
+                    {isCurrent ? (
+                      <Badge className="bg-emerald-600 text-white">Current</Badge>
+                    ) : plan.code === "starter" ? (
+                      <Badge variant="outline" className="border-blue-200 bg-blue-50 text-blue-700">
+                        Recommended
+                      </Badge>
+                    ) : null}
+                  </div>
+                  <p className="mt-2 text-lg font-bold text-primary">
+                    {formatCurrency(
+                      billingCycle === "yearly" ? plan.yearlyPricePkr : plan.monthlyPricePkr,
+                    )}
+                    <span className="text-xs font-normal text-muted-foreground">
+                      /{billingCycle === "yearly" ? "yr" : "mo"}
+                    </span>
+                  </p>
+                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                    Up to {plan.maxBranches} branches · {plan.maxTables} tables ·{" "}
+                    {plan.maxMenuItems} menu items · {plan.maxStaff} staff
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
       {/* Submit Manual Payment Proof (Owner Only) */}
       {isOwner ? (
         <div className="rounded-2xl border border-border bg-card p-5 shadow-2xs">

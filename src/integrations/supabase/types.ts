@@ -8,6 +8,49 @@ export type Database = {
   };
   public: {
     Tables: {
+      demo_requests: {
+        Row: {
+          branch_count: number;
+          city: string;
+          created_at: string;
+          email: string;
+          id: string;
+          message: string | null;
+          owner_name: string;
+          phone: string;
+          restaurant_name: string;
+          source: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_count?: number;
+          city: string;
+          created_at?: string;
+          email: string;
+          id?: string;
+          message?: string | null;
+          owner_name: string;
+          phone: string;
+          restaurant_name: string;
+          source?: string;
+          status?: string;
+        };
+        Update: {
+          branch_count?: number;
+          city?: string;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          message?: string | null;
+          owner_name?: string;
+          phone?: string;
+          restaurant_name?: string;
+          source?: string;
+          status?: string;
+        };
+        Relationships: [];
+      };
       audit_logs: {
         Row: {
           action: string;

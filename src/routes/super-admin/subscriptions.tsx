@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, CreditCard, Loader2, Plus, XCircle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -54,7 +54,7 @@ function SuperAdminSubscriptionsScreen() {
     queryFn: () => listSubscriptionPaymentsAdminFn({ data: {} }),
   });
   const plansQuery = useQuery({
-    queryKey: ["dineflow", "super-admin", "plans"],
+    queryKey: ["dineflow", "super-admin", "plans", "active"],
     queryFn: () => listSubscriptionPlansFn({ data: { includeInactive: false } }),
   });
   const restaurantsQuery = useQuery({
@@ -162,19 +162,53 @@ function SuperAdminSubscriptionsScreen() {
         title="Subscriptions & Manual Payments"
         description="Assign plans, manage subscription lifecycles, and verify manual restaurant subscription payments."
         actions={
-          <Button
-            type="button"
-            onClick={() => {
-              setAssignRestaurantId(restaurants[0]?.id ?? "");
-              setAssignPlanId(plans[0]?.id ?? "");
-              setAssignOpen(true);
-            }}
-          >
-            <Plus className="mr-1.5 h-4 w-4" />
-            Assign Subscription
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" type="button">
+              <Link to="/super-admin/plans">Manage Plans &amp; Pricing</Link>
+            </Button>
+            <Button
+              type="button"
+              onClick={() => {
+                setAssignRestaurantId(restaurants[0]?.id ?? "");
+                setAssignPlanId(plans[0]?.id ?? "");
+                setAssignOpen(true);
+              }}
+            >
+              <Plus className="mr-1.5 h-4 w-4" />
+              Assign Subscription
+            </Button>
+          </div>
         }
       />
+
+      {/* Live Configured Plans (Synced with Landing Page & Owner Portal) */}
+      {plans.length > 0 ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {plans.map((p) => (
+            <div
+              key={p.id}
+              className="rounded-2xl border border-border bg-card p-4 shadow-2xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-foreground">{p.name}</span>
+                <Badge variant="outline">{p.trialDays}d trial</Badge>
+              </div>
+              <p className="mt-1.5 text-lg font-bold text-primary">
+                {formatCurrency(p.monthlyPricePkr)}
+                <span className="text-xs font-normal text-muted-foreground">/mo</span>
+                <span className="mx-1.5 text-xs text-muted-foreground">·</span>
+                <span className="text-xs font-semibold text-foreground">
+                  {formatCurrency(p.yearlyPricePkr)}/yr
+                </span>
+              </p>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                {p.maxBranches} branches · {p.maxTables} tables · {p.maxMenuItems} items ·{" "}
+                {p.maxStaff} staff
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       <div className="flex gap-2">
         <button

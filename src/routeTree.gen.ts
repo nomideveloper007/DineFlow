@@ -14,7 +14,9 @@ import { Route as AcceptInvitationRouteImport } from './routes/accept-invitation
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SuperAdminRouteImport } from './routes/super-admin'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as KitchenDashboardRouteImport } from './routes/kitchen/dashboard'
 import { Route as KitchenLoginRouteImport } from './routes/kitchen/login'
 import { Route as OrderIndexRouteImport } from './routes/order/index'
@@ -103,9 +105,19 @@ const OwnerRoute = OwnerRouteImport.update({
   path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuperAdminRoute = SuperAdminRouteImport.update({
   id: '/super-admin',
   path: '/super-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KitchenDashboardRoute = KitchenDashboardRouteImport.update({
@@ -428,7 +440,9 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/owner': typeof OwnerRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/super-admin': typeof SuperAdminRouteWithChildren
+  '/terms': typeof TermsRoute
   '/kitchen/dashboard': typeof KitchenDashboardRoute
   '/kitchen/login': typeof KitchenLoginRoute
   '/order/$orderId': typeof OrderOrderIdRoute
@@ -497,6 +511,8 @@ export interface FileRoutesByTo {
   '/accept-invitation': typeof AcceptInvitationRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/kitchen/dashboard': typeof KitchenDashboardRoute
   '/kitchen/login': typeof KitchenLoginRoute
   '/order/$orderId': typeof OrderOrderIdRoute
@@ -567,7 +583,9 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/owner': typeof OwnerRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/super-admin': typeof SuperAdminRouteWithChildren
+  '/terms': typeof TermsRoute
   '/kitchen/dashboard': typeof KitchenDashboardRoute
   '/kitchen/login': typeof KitchenLoginRoute
   '/order/$orderId': typeof OrderOrderIdRoute
@@ -639,7 +657,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/owner'
+    | '/privacy'
     | '/super-admin'
+    | '/terms'
     | '/kitchen/dashboard'
     | '/kitchen/login'
     | '/order/$orderId'
@@ -708,6 +728,8 @@ export interface FileRouteTypes {
     | '/accept-invitation'
     | '/forgot-password'
     | '/login'
+    | '/privacy'
+    | '/terms'
     | '/kitchen/dashboard'
     | '/kitchen/login'
     | '/order/$orderId'
@@ -777,7 +799,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/owner'
+    | '/privacy'
     | '/super-admin'
+    | '/terms'
     | '/kitchen/dashboard'
     | '/kitchen/login'
     | '/order/$orderId'
@@ -848,7 +872,9 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   OwnerRoute: typeof OwnerRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
   SuperAdminRoute: typeof SuperAdminRouteWithChildren
+  TermsRoute: typeof TermsRoute
   KitchenDashboardRoute: typeof KitchenDashboardRoute
   KitchenLoginRoute: typeof KitchenLoginRoute
   OrderOrderIdRoute: typeof OrderOrderIdRoute
@@ -921,11 +947,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/super-admin': {
       id: '/super-admin'
       path: '/super-admin'
       fullPath: '/super-admin'
       preLoaderRoute: typeof SuperAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kitchen/dashboard': {
@@ -1458,7 +1498,9 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   OwnerRoute: OwnerRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
   SuperAdminRoute: SuperAdminRouteWithChildren,
+  TermsRoute: TermsRoute,
   KitchenDashboardRoute: KitchenDashboardRoute,
   KitchenLoginRoute: KitchenLoginRoute,
   OrderOrderIdRoute: OrderOrderIdRoute,
