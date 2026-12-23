@@ -10,6 +10,10 @@ import {
   type RestaurantFilterInput,
   type UpdateRestaurantStatusInput,
 } from "./restaurant.schema";
+import {
+  updateRestaurantSettingsSchema,
+  type UpdateRestaurantSettingsInput,
+} from "./restaurant-settings.server";
 
 const restaurantIdInputSchema = z.object({
   restaurantId: z.string().uuid(),
@@ -62,6 +66,30 @@ export const updateRestaurantStatusFn = createServerFn({ method: "POST" })
     try {
       const result = await updateRestaurantStatus(request, data);
       return { ok: true as const, data: result };
+    } catch (err) {
+      return { ok: false as const, error: toPublicError(err) };
+    }
+  });
+
+export const getOwnerRestaurantSettingsFn = createServerFn({ method: "GET" })
+  .validator((input: { restaurantId: string }) => restaurantIdInputSchema.parse(input))
+  .handler(async ({ data }) => {
+    const request = getRequest();
+    const { getOwnerRestaurantSettings } = await import("./restaurant-settings.server");
+    try {
+      return { ok: true as const, data: await getOwnerRestaurantSettings(request, data.restaurantId) };
+    } catch (err) {
+      return { ok: false as const, error: toPublicError(err) };
+    }
+  });
+
+export const updateOwnerRestaurantSettingsFn = createServerFn({ method: "POST" })
+  .validator((input: UpdateRestaurantSettingsInput) => updateRestaurantSettingsSchema.parse(input))
+  .handler(async ({ data }) => {
+    const request = getRequest();
+    const { updateOwnerRestaurantSettings } = await import("./restaurant-settings.server");
+    try {
+      return { ok: true as const, data: await updateOwnerRestaurantSettings(request, data) };
     } catch (err) {
       return { ok: false as const, error: toPublicError(err) };
     }

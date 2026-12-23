@@ -1,9 +1,12 @@
 import type {
+  BranchStatus,
   CustomerSessionStatus,
   GpsCheckStatus,
   JsonObject,
+  RestaurantStatus,
   SecurityEventSeverity,
   SessionVerificationStatus,
+  TableStatus,
 } from "@/types/domain";
 
 export interface GuestSessionContext {
@@ -22,15 +25,23 @@ export interface GuestSessionContext {
   decisionNote: string | null;
   restaurantName: string;
   restaurantSlug: string;
+  restaurantStatus?: RestaurantStatus | undefined;
+  restaurantOrderingEnabled?: boolean | undefined;
+  restaurantLogoUrl?: string | null | undefined;
+  restaurantTaxRatePercent?: number | undefined;
+  restaurantServiceChargePercent?: number | undefined;
   branchName: string;
   branchAddress: string | null;
   branchLatitude: number;
   branchLongitude: number;
   branchGeofenceRadiusM: number;
   branchTimezone: string;
+  branchStatus?: BranchStatus | undefined;
+  branchOrderingEnabled?: boolean | undefined;
   tableNumber: string;
   tableDisplayName: string;
   tableCapacity: number;
+  tableStatus?: TableStatus | undefined;
 }
 
 /**
@@ -47,12 +58,17 @@ export interface PublicGuestSessionView {
   restaurant: {
     name: string;
     slug: string;
+    logoUrl?: string | null | undefined;
+    orderingEnabled?: boolean | undefined;
+    taxRatePercent?: number | undefined;
+    serviceChargePercent?: number | undefined;
   };
   branch: {
     name: string;
     address: string | null;
     geofenceRadiusM: number;
     timezone: string;
+    orderingEnabled?: boolean | undefined;
   };
   table: {
     tableNumber: string;

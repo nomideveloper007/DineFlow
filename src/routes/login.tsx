@@ -15,6 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { ErrorAlert, SupabaseSetupBanner } from "@/components/shared/page-states";
 import {
   isSupabaseBrowserConfigured,
@@ -85,7 +86,15 @@ function LoginScreen() {
 
     if (summary.memberships.length > 0) {
       toast.success("Signed in to restaurant workspace.");
-      await navigate({ to: "/owner/dashboard" });
+      const isKitchenOnly = summary.memberships.every((m) => m.role === "kitchen");
+      const isStaffOnly = summary.memberships.every((m) => m.role === "staff");
+      await navigate({
+        to: isKitchenOnly
+          ? "/kitchen/dashboard"
+          : isStaffOnly
+            ? "/staff/dashboard"
+            : "/owner/dashboard",
+      });
       return;
     }
 
@@ -239,8 +248,7 @@ function LoginScreen() {
                         </Link>
                       </div>
                       <FormControl>
-                        <Input
-                          type="password"
+                        <PasswordInput
                           autoComplete="current-password"
                           placeholder="Enter your password"
                           {...field}

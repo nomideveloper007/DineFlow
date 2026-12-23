@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -177,13 +177,25 @@ function GuestScanLandingScreen() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10">
-      <div className="mb-6 flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
-          <UtensilsCrossed className="h-5 w-5" />
-        </div>
+      <div className="mb-6 flex items-center gap-3">
+        {session?.restaurant.logoUrl ? (
+          <img
+            src={session.restaurant.logoUrl}
+            alt={session.restaurant.name}
+            className="h-12 w-12 rounded-xl border border-border bg-white object-cover shadow-xs"
+          />
+        ) : (
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
+            <UtensilsCrossed className="h-5 w-5" />
+          </div>
+        )}
         <div>
-          <span className="text-lg font-bold tracking-tight text-foreground">DineFlow</span>
-          <p className="text-xs text-muted-foreground">Secure Table Check-In</p>
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            {session?.restaurant.name ?? "DineFlow"}
+          </span>
+          <p className="text-xs text-muted-foreground">
+            {session ? `${session.branch.name} · Table Check-In` : "Secure Table Check-In"}
+          </p>
         </div>
       </div>
 
@@ -315,11 +327,16 @@ function GuestScanLandingScreen() {
                     Active Dining Session
                   </div>
                   <p className="mt-1">
-                    Session valid until {new Date(session.expiresAt).toLocaleTimeString()}. Digital
-                    menu browsing and table ordering will connect to this verified session in Phase
-                    3.
+                    Session valid until {new Date(session.expiresAt).toLocaleTimeString()}. You can
+                    now browse the menu and place orders for your table.
                   </p>
                 </div>
+                <Button asChild size="lg" className="w-full">
+                  <Link to="/order">
+                    <UtensilsCrossed className="mr-2 h-4 w-4" />
+                    Browse Menu &amp; Order
+                  </Link>
+                </Button>
               </div>
             ) : null}
 

@@ -68,17 +68,17 @@ async function hydrateSessionContext(row: {
   const [restaurantRes, branchRes, tableRes] = await Promise.all([
     supabaseAdmin
       .from("restaurants")
-      .select("name, slug")
+      .select("name, slug, status, ordering_enabled, logo_url, tax_rate_percent, service_charge_percent")
       .eq("id", row.restaurant_id)
       .maybeSingle(),
     supabaseAdmin
       .from("branches")
-      .select("name, address, latitude, longitude, geofence_radius_m, timezone")
+      .select("name, address, latitude, longitude, geofence_radius_m, timezone, status, ordering_enabled")
       .eq("id", row.branch_id)
       .maybeSingle(),
     supabaseAdmin
       .from("restaurant_tables")
-      .select("table_number, display_name, capacity")
+      .select("table_number, display_name, capacity, status")
       .eq("id", row.table_id)
       .maybeSingle(),
   ]);
@@ -103,15 +103,23 @@ async function hydrateSessionContext(row: {
     decisionNote: row.decision_note,
     restaurantName: restaurantRes.data.name,
     restaurantSlug: restaurantRes.data.slug,
+    restaurantStatus: restaurantRes.data.status as GuestSessionContext["restaurantStatus"],
+    restaurantOrderingEnabled: restaurantRes.data.ordering_enabled,
+    restaurantLogoUrl: restaurantRes.data.logo_url,
+    restaurantTaxRatePercent: Number(restaurantRes.data.tax_rate_percent ?? 0),
+    restaurantServiceChargePercent: Number(restaurantRes.data.service_charge_percent ?? 0),
     branchName: branchRes.data.name,
     branchAddress: branchRes.data.address,
     branchLatitude: branchRes.data.latitude,
     branchLongitude: branchRes.data.longitude,
     branchGeofenceRadiusM: branchRes.data.geofence_radius_m,
     branchTimezone: branchRes.data.timezone,
+    branchStatus: branchRes.data.status as GuestSessionContext["branchStatus"],
+    branchOrderingEnabled: branchRes.data.ordering_enabled,
     tableNumber: tableRes.data.table_number,
     tableDisplayName: tableRes.data.display_name,
     tableCapacity: tableRes.data.capacity,
+    tableStatus: tableRes.data.status as GuestSessionContext["tableStatus"],
   };
 }
 

@@ -39,12 +39,17 @@ export function toPublicGuestSessionView(session: GuestSessionContext): PublicGu
     restaurant: {
       name: session.restaurantName,
       slug: session.restaurantSlug,
+      logoUrl: session.restaurantLogoUrl ?? null,
+      orderingEnabled: session.restaurantOrderingEnabled ?? true,
+      taxRatePercent: session.restaurantTaxRatePercent ?? 0,
+      serviceChargePercent: session.restaurantServiceChargePercent ?? 0,
     },
     branch: {
       name: session.branchName,
       address: session.branchAddress,
       geofenceRadiusM: session.branchGeofenceRadiusM,
       timezone: session.branchTimezone,
+      orderingEnabled: session.branchOrderingEnabled ?? true,
     },
     table: {
       tableNumber: session.tableNumber,

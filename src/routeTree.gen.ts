@@ -15,41 +15,68 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as SuperAdminRouteImport } from './routes/super-admin'
+import { Route as KitchenDashboardRouteImport } from './routes/kitchen/dashboard'
+import { Route as KitchenLoginRouteImport } from './routes/kitchen/login'
+import { Route as OrderIndexRouteImport } from './routes/order/index'
+import { Route as OrderOrderIdRouteImport } from './routes/order/$orderId'
 import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as OwnerApprovalsRouteImport } from './routes/owner/approvals'
 import { Route as OwnerBranchesRouteImport } from './routes/owner/branches'
 import { Route as OwnerDashboardRouteImport } from './routes/owner/dashboard'
+import { Route as OwnerKitchenRouteImport } from './routes/owner/kitchen'
+import { Route as OwnerPaymentsRouteImport } from './routes/owner/payments'
+import { Route as OwnerReportsRouteImport } from './routes/owner/reports'
 import { Route as OwnerSettingsRouteImport } from './routes/owner/settings'
 import { Route as OwnerStaffRouteImport } from './routes/owner/staff'
+import { Route as OwnerSubscriptionRouteImport } from './routes/owner/subscription'
+import { Route as OwnerTableAssignmentsRouteImport } from './routes/owner/table-assignments'
 import { Route as OwnerTablesRouteImport } from './routes/owner/tables'
 import { Route as ScanTokenRouteImport } from './routes/scan/$token'
+import { Route as StaffDashboardRouteImport } from './routes/staff/dashboard'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin/index'
+import { Route as SuperAdminAuditLogsRouteImport } from './routes/super-admin/audit-logs'
 import { Route as SuperAdminDashboardRouteImport } from './routes/super-admin/dashboard'
+import { Route as SuperAdminPlansRouteImport } from './routes/super-admin/plans'
+import { Route as SuperAdminSubscriptionsRouteImport } from './routes/super-admin/subscriptions'
 import { Route as SuperAdminUsersRouteImport } from './routes/super-admin/users'
 import { Route as ApiAdminRestaurantsRouteImport } from './routes/api/admin/restaurants'
+import { Route as ApiAdminSubscriptionsRouteImport } from './routes/api/admin/subscriptions'
+import { Route as ApiAnalyticsIndexRouteImport } from './routes/api/analytics/index'
+import { Route as ApiAnalyticsExportRouteImport } from './routes/api/analytics/export'
 import { Route as ApiBranchesIndexRouteImport } from './routes/api/branches/index'
+import { Route as ApiGuestCartValidateRouteImport } from './routes/api/guest/cart-validate'
+import { Route as ApiGuestMenuRouteImport } from './routes/api/guest/menu'
+import { Route as ApiGuestOrdersRouteImport } from './routes/api/guest/orders'
 import { Route as ApiGuestScanRouteImport } from './routes/api/guest/scan'
 import { Route as ApiGuestSessionRouteImport } from './routes/api/guest/session'
 import { Route as ApiGuestVerifyLocationRouteImport } from './routes/api/guest/verify-location'
 import { Route as ApiInvitationsIndexRouteImport } from './routes/api/invitations/index'
+import { Route as ApiKitchenOrdersRouteImport } from './routes/api/kitchen/orders'
 import { Route as ApiMenuAvailabilityRouteImport } from './routes/api/menu/availability'
 import { Route as ApiMenuCategoriesRouteImport } from './routes/api/menu/categories'
 import { Route as ApiMenuImagesRouteImport } from './routes/api/menu/images'
 import { Route as ApiMenuItemsRouteImport } from './routes/api/menu/items'
 import { Route as ApiMenuModifiersRouteImport } from './routes/api/menu/modifiers'
 import { Route as ApiMenuVariantsRouteImport } from './routes/api/menu/variants'
+import { Route as ApiOwnerSubscriptionRouteImport } from './routes/api/owner/subscription'
+import { Route as ApiPaymentsIndexRouteImport } from './routes/api/payments/index'
+import { Route as ApiPaymentsReceiptRouteImport } from './routes/api/payments/receipt'
+import { Route as ApiPaymentsRefundRouteImport } from './routes/api/payments/refund'
 import { Route as ApiQrCodesIndexRouteImport } from './routes/api/qr-codes/index'
 import { Route as ApiStaffSessionsRouteImport } from './routes/api/staff/sessions'
 import { Route as ApiTablesIndexRouteImport } from './routes/api/tables/index'
+import { Route as KitchenInviteTokenRouteImport } from './routes/kitchen/invite/$token'
 import { Route as OwnerMenuIndexRouteImport } from './routes/owner/menu/index'
 import { Route as OwnerMenuAvailabilityRouteImport } from './routes/owner/menu/availability'
 import { Route as OwnerMenuCategoriesRouteImport } from './routes/owner/menu/categories'
 import { Route as OwnerMenuItemsRouteImport } from './routes/owner/menu/items'
 import { Route as OwnerMenuModifiersRouteImport } from './routes/owner/menu/modifiers'
 import { Route as OwnerMenuPreviewRouteImport } from './routes/owner/menu/preview'
+import { Route as OwnerReceiptsPaymentIdRouteImport } from './routes/owner/receipts/$paymentId'
 import { Route as SuperAdminRestaurantsIndexRouteImport } from './routes/super-admin/restaurants/index'
 import { Route as SuperAdminRestaurantsRestaurantIdRouteImport } from './routes/super-admin/restaurants/$restaurantId'
 import { Route as SuperAdminRestaurantsNewRouteImport } from './routes/super-admin/restaurants/new'
+import { Route as ApiGuestOrdersOrderIdRouteImport } from './routes/api/guest/orders.$orderId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -81,6 +108,26 @@ const SuperAdminRoute = SuperAdminRouteImport.update({
   path: '/super-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KitchenDashboardRoute = KitchenDashboardRouteImport.update({
+  id: '/kitchen/dashboard',
+  path: '/kitchen/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenLoginRoute = KitchenLoginRouteImport.update({
+  id: '/kitchen/login',
+  path: '/kitchen/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderIndexRoute = OrderIndexRouteImport.update({
+  id: '/order/',
+  path: '/order/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderOrderIdRoute = OrderOrderIdRouteImport.update({
+  id: '/order/$orderId',
+  path: '/order/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OwnerIndexRoute = OwnerIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -101,6 +148,21 @@ const OwnerDashboardRoute = OwnerDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => OwnerRoute,
 } as any)
+const OwnerKitchenRoute = OwnerKitchenRouteImport.update({
+  id: '/kitchen',
+  path: '/kitchen',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerPaymentsRoute = OwnerPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerReportsRoute = OwnerReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => OwnerRoute,
+} as any)
 const OwnerSettingsRoute = OwnerSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -109,6 +171,16 @@ const OwnerSettingsRoute = OwnerSettingsRouteImport.update({
 const OwnerStaffRoute = OwnerStaffRouteImport.update({
   id: '/staff',
   path: '/staff',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerSubscriptionRoute = OwnerSubscriptionRouteImport.update({
+  id: '/subscription',
+  path: '/subscription',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerTableAssignmentsRoute = OwnerTableAssignmentsRouteImport.update({
+  id: '/table-assignments',
+  path: '/table-assignments',
   getParentRoute: () => OwnerRoute,
 } as any)
 const OwnerTablesRoute = OwnerTablesRouteImport.update({
@@ -121,14 +193,34 @@ const ScanTokenRoute = ScanTokenRouteImport.update({
   path: '/scan/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffDashboardRoute = StaffDashboardRouteImport.update({
+  id: '/staff/dashboard',
+  path: '/staff/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SuperAdminRoute,
 } as any)
+const SuperAdminAuditLogsRoute = SuperAdminAuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const SuperAdminDashboardRoute = SuperAdminDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminPlansRoute = SuperAdminPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminSubscriptionsRoute = SuperAdminSubscriptionsRouteImport.update({
+  id: '/subscriptions',
+  path: '/subscriptions',
   getParentRoute: () => SuperAdminRoute,
 } as any)
 const SuperAdminUsersRoute = SuperAdminUsersRouteImport.update({
@@ -141,9 +233,39 @@ const ApiAdminRestaurantsRoute = ApiAdminRestaurantsRouteImport.update({
   path: '/api/admin/restaurants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminSubscriptionsRoute = ApiAdminSubscriptionsRouteImport.update({
+  id: '/api/admin/subscriptions',
+  path: '/api/admin/subscriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsIndexRoute = ApiAnalyticsIndexRouteImport.update({
+  id: '/api/analytics/',
+  path: '/api/analytics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsExportRoute = ApiAnalyticsExportRouteImport.update({
+  id: '/api/analytics/export',
+  path: '/api/analytics/export',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiBranchesIndexRoute = ApiBranchesIndexRouteImport.update({
   id: '/api/branches/',
   path: '/api/branches/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGuestCartValidateRoute = ApiGuestCartValidateRouteImport.update({
+  id: '/api/guest/cart-validate',
+  path: '/api/guest/cart-validate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGuestMenuRoute = ApiGuestMenuRouteImport.update({
+  id: '/api/guest/menu',
+  path: '/api/guest/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGuestOrdersRoute = ApiGuestOrdersRouteImport.update({
+  id: '/api/guest/orders',
+  path: '/api/guest/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGuestScanRoute = ApiGuestScanRouteImport.update({
@@ -164,6 +286,11 @@ const ApiGuestVerifyLocationRoute = ApiGuestVerifyLocationRouteImport.update({
 const ApiInvitationsIndexRoute = ApiInvitationsIndexRouteImport.update({
   id: '/api/invitations/',
   path: '/api/invitations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiKitchenOrdersRoute = ApiKitchenOrdersRouteImport.update({
+  id: '/api/kitchen/orders',
+  path: '/api/kitchen/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMenuAvailabilityRoute = ApiMenuAvailabilityRouteImport.update({
@@ -196,6 +323,26 @@ const ApiMenuVariantsRoute = ApiMenuVariantsRouteImport.update({
   path: '/api/menu/variants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOwnerSubscriptionRoute = ApiOwnerSubscriptionRouteImport.update({
+  id: '/api/owner/subscription',
+  path: '/api/owner/subscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaymentsIndexRoute = ApiPaymentsIndexRouteImport.update({
+  id: '/api/payments/',
+  path: '/api/payments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaymentsReceiptRoute = ApiPaymentsReceiptRouteImport.update({
+  id: '/api/payments/receipt',
+  path: '/api/payments/receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaymentsRefundRoute = ApiPaymentsRefundRouteImport.update({
+  id: '/api/payments/refund',
+  path: '/api/payments/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiQrCodesIndexRoute = ApiQrCodesIndexRouteImport.update({
   id: '/api/qr-codes/',
   path: '/api/qr-codes/',
@@ -209,6 +356,11 @@ const ApiStaffSessionsRoute = ApiStaffSessionsRouteImport.update({
 const ApiTablesIndexRoute = ApiTablesIndexRouteImport.update({
   id: '/api/tables/',
   path: '/api/tables/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenInviteTokenRoute = KitchenInviteTokenRouteImport.update({
+  id: '/kitchen/invite/$token',
+  path: '/kitchen/invite/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OwnerMenuIndexRoute = OwnerMenuIndexRouteImport.update({
@@ -241,6 +393,11 @@ const OwnerMenuPreviewRoute = OwnerMenuPreviewRouteImport.update({
   path: '/menu/preview',
   getParentRoute: () => OwnerRoute,
 } as any)
+const OwnerReceiptsPaymentIdRoute = OwnerReceiptsPaymentIdRouteImport.update({
+  id: '/receipts/$paymentId',
+  path: '/receipts/$paymentId',
+  getParentRoute: () => OwnerRoute,
+} as any)
 const SuperAdminRestaurantsIndexRoute =
   SuperAdminRestaurantsIndexRouteImport.update({
     id: '/restaurants/',
@@ -259,6 +416,11 @@ const SuperAdminRestaurantsNewRoute =
     path: '/restaurants/new',
     getParentRoute: () => SuperAdminRoute,
   } as any)
+const ApiGuestOrdersOrderIdRoute = ApiGuestOrdersOrderIdRouteImport.update({
+  id: '/$orderId',
+  path: '/$orderId',
+  getParentRoute: () => ApiGuestOrdersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -267,82 +429,136 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/owner': typeof OwnerRouteWithChildren
   '/super-admin': typeof SuperAdminRouteWithChildren
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/login': typeof KitchenLoginRoute
+  '/order/$orderId': typeof OrderOrderIdRoute
   '/owner/approvals': typeof OwnerApprovalsRoute
   '/owner/branches': typeof OwnerBranchesRoute
   '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/kitchen': typeof OwnerKitchenRoute
+  '/owner/payments': typeof OwnerPaymentsRoute
+  '/owner/reports': typeof OwnerReportsRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/staff': typeof OwnerStaffRoute
+  '/owner/subscription': typeof OwnerSubscriptionRoute
+  '/owner/table-assignments': typeof OwnerTableAssignmentsRoute
   '/owner/tables': typeof OwnerTablesRoute
   '/scan/$token': typeof ScanTokenRoute
+  '/staff/dashboard': typeof StaffDashboardRoute
+  '/super-admin/audit-logs': typeof SuperAdminAuditLogsRoute
   '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/plans': typeof SuperAdminPlansRoute
+  '/super-admin/subscriptions': typeof SuperAdminSubscriptionsRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
+  '/order/': typeof OrderIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/api/admin/subscriptions': typeof ApiAdminSubscriptionsRoute
+  '/api/analytics/export': typeof ApiAnalyticsExportRoute
+  '/api/guest/cart-validate': typeof ApiGuestCartValidateRoute
+  '/api/guest/menu': typeof ApiGuestMenuRoute
+  '/api/guest/orders': typeof ApiGuestOrdersRouteWithChildren
   '/api/guest/scan': typeof ApiGuestScanRoute
   '/api/guest/session': typeof ApiGuestSessionRoute
   '/api/guest/verify-location': typeof ApiGuestVerifyLocationRoute
+  '/api/kitchen/orders': typeof ApiKitchenOrdersRoute
   '/api/menu/availability': typeof ApiMenuAvailabilityRoute
   '/api/menu/categories': typeof ApiMenuCategoriesRoute
   '/api/menu/images': typeof ApiMenuImagesRoute
   '/api/menu/items': typeof ApiMenuItemsRoute
   '/api/menu/modifiers': typeof ApiMenuModifiersRoute
   '/api/menu/variants': typeof ApiMenuVariantsRoute
+  '/api/owner/subscription': typeof ApiOwnerSubscriptionRoute
+  '/api/payments/receipt': typeof ApiPaymentsReceiptRoute
+  '/api/payments/refund': typeof ApiPaymentsRefundRoute
   '/api/staff/sessions': typeof ApiStaffSessionsRoute
+  '/kitchen/invite/$token': typeof KitchenInviteTokenRoute
   '/owner/menu/availability': typeof OwnerMenuAvailabilityRoute
   '/owner/menu/categories': typeof OwnerMenuCategoriesRoute
   '/owner/menu/items': typeof OwnerMenuItemsRoute
   '/owner/menu/modifiers': typeof OwnerMenuModifiersRoute
   '/owner/menu/preview': typeof OwnerMenuPreviewRoute
+  '/owner/receipts/$paymentId': typeof OwnerReceiptsPaymentIdRoute
   '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
   '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/analytics/': typeof ApiAnalyticsIndexRoute
   '/api/branches/': typeof ApiBranchesIndexRoute
   '/api/invitations/': typeof ApiInvitationsIndexRoute
+  '/api/payments/': typeof ApiPaymentsIndexRoute
   '/api/qr-codes/': typeof ApiQrCodesIndexRoute
   '/api/tables/': typeof ApiTablesIndexRoute
   '/owner/menu/': typeof OwnerMenuIndexRoute
   '/super-admin/restaurants/': typeof SuperAdminRestaurantsIndexRoute
+  '/api/guest/orders/$orderId': typeof ApiGuestOrdersOrderIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accept-invitation': typeof AcceptInvitationRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/login': typeof KitchenLoginRoute
+  '/order/$orderId': typeof OrderOrderIdRoute
   '/owner/approvals': typeof OwnerApprovalsRoute
   '/owner/branches': typeof OwnerBranchesRoute
   '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/kitchen': typeof OwnerKitchenRoute
+  '/owner/payments': typeof OwnerPaymentsRoute
+  '/owner/reports': typeof OwnerReportsRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/staff': typeof OwnerStaffRoute
+  '/owner/subscription': typeof OwnerSubscriptionRoute
+  '/owner/table-assignments': typeof OwnerTableAssignmentsRoute
   '/owner/tables': typeof OwnerTablesRoute
   '/scan/$token': typeof ScanTokenRoute
+  '/staff/dashboard': typeof StaffDashboardRoute
+  '/super-admin/audit-logs': typeof SuperAdminAuditLogsRoute
   '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/plans': typeof SuperAdminPlansRoute
+  '/super-admin/subscriptions': typeof SuperAdminSubscriptionsRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
+  '/order': typeof OrderIndexRoute
   '/owner': typeof OwnerIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
   '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/api/admin/subscriptions': typeof ApiAdminSubscriptionsRoute
+  '/api/analytics/export': typeof ApiAnalyticsExportRoute
+  '/api/guest/cart-validate': typeof ApiGuestCartValidateRoute
+  '/api/guest/menu': typeof ApiGuestMenuRoute
+  '/api/guest/orders': typeof ApiGuestOrdersRouteWithChildren
   '/api/guest/scan': typeof ApiGuestScanRoute
   '/api/guest/session': typeof ApiGuestSessionRoute
   '/api/guest/verify-location': typeof ApiGuestVerifyLocationRoute
+  '/api/kitchen/orders': typeof ApiKitchenOrdersRoute
   '/api/menu/availability': typeof ApiMenuAvailabilityRoute
   '/api/menu/categories': typeof ApiMenuCategoriesRoute
   '/api/menu/images': typeof ApiMenuImagesRoute
   '/api/menu/items': typeof ApiMenuItemsRoute
   '/api/menu/modifiers': typeof ApiMenuModifiersRoute
   '/api/menu/variants': typeof ApiMenuVariantsRoute
+  '/api/owner/subscription': typeof ApiOwnerSubscriptionRoute
+  '/api/payments/receipt': typeof ApiPaymentsReceiptRoute
+  '/api/payments/refund': typeof ApiPaymentsRefundRoute
   '/api/staff/sessions': typeof ApiStaffSessionsRoute
+  '/kitchen/invite/$token': typeof KitchenInviteTokenRoute
   '/owner/menu/availability': typeof OwnerMenuAvailabilityRoute
   '/owner/menu/categories': typeof OwnerMenuCategoriesRoute
   '/owner/menu/items': typeof OwnerMenuItemsRoute
   '/owner/menu/modifiers': typeof OwnerMenuModifiersRoute
   '/owner/menu/preview': typeof OwnerMenuPreviewRoute
+  '/owner/receipts/$paymentId': typeof OwnerReceiptsPaymentIdRoute
   '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
   '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/analytics': typeof ApiAnalyticsIndexRoute
   '/api/branches': typeof ApiBranchesIndexRoute
   '/api/invitations': typeof ApiInvitationsIndexRoute
+  '/api/payments': typeof ApiPaymentsIndexRoute
   '/api/qr-codes': typeof ApiQrCodesIndexRoute
   '/api/tables': typeof ApiTablesIndexRoute
   '/owner/menu': typeof OwnerMenuIndexRoute
   '/super-admin/restaurants': typeof SuperAdminRestaurantsIndexRoute
+  '/api/guest/orders/$orderId': typeof ApiGuestOrdersOrderIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -352,41 +568,68 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/owner': typeof OwnerRouteWithChildren
   '/super-admin': typeof SuperAdminRouteWithChildren
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/login': typeof KitchenLoginRoute
+  '/order/$orderId': typeof OrderOrderIdRoute
   '/owner/approvals': typeof OwnerApprovalsRoute
   '/owner/branches': typeof OwnerBranchesRoute
   '/owner/dashboard': typeof OwnerDashboardRoute
+  '/owner/kitchen': typeof OwnerKitchenRoute
+  '/owner/payments': typeof OwnerPaymentsRoute
+  '/owner/reports': typeof OwnerReportsRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/staff': typeof OwnerStaffRoute
+  '/owner/subscription': typeof OwnerSubscriptionRoute
+  '/owner/table-assignments': typeof OwnerTableAssignmentsRoute
   '/owner/tables': typeof OwnerTablesRoute
   '/scan/$token': typeof ScanTokenRoute
+  '/staff/dashboard': typeof StaffDashboardRoute
+  '/super-admin/audit-logs': typeof SuperAdminAuditLogsRoute
   '/super-admin/dashboard': typeof SuperAdminDashboardRoute
+  '/super-admin/plans': typeof SuperAdminPlansRoute
+  '/super-admin/subscriptions': typeof SuperAdminSubscriptionsRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
+  '/order/': typeof OrderIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/api/admin/restaurants': typeof ApiAdminRestaurantsRoute
+  '/api/admin/subscriptions': typeof ApiAdminSubscriptionsRoute
+  '/api/analytics/export': typeof ApiAnalyticsExportRoute
+  '/api/guest/cart-validate': typeof ApiGuestCartValidateRoute
+  '/api/guest/menu': typeof ApiGuestMenuRoute
+  '/api/guest/orders': typeof ApiGuestOrdersRouteWithChildren
   '/api/guest/scan': typeof ApiGuestScanRoute
   '/api/guest/session': typeof ApiGuestSessionRoute
   '/api/guest/verify-location': typeof ApiGuestVerifyLocationRoute
+  '/api/kitchen/orders': typeof ApiKitchenOrdersRoute
   '/api/menu/availability': typeof ApiMenuAvailabilityRoute
   '/api/menu/categories': typeof ApiMenuCategoriesRoute
   '/api/menu/images': typeof ApiMenuImagesRoute
   '/api/menu/items': typeof ApiMenuItemsRoute
   '/api/menu/modifiers': typeof ApiMenuModifiersRoute
   '/api/menu/variants': typeof ApiMenuVariantsRoute
+  '/api/owner/subscription': typeof ApiOwnerSubscriptionRoute
+  '/api/payments/receipt': typeof ApiPaymentsReceiptRoute
+  '/api/payments/refund': typeof ApiPaymentsRefundRoute
   '/api/staff/sessions': typeof ApiStaffSessionsRoute
+  '/kitchen/invite/$token': typeof KitchenInviteTokenRoute
   '/owner/menu/availability': typeof OwnerMenuAvailabilityRoute
   '/owner/menu/categories': typeof OwnerMenuCategoriesRoute
   '/owner/menu/items': typeof OwnerMenuItemsRoute
   '/owner/menu/modifiers': typeof OwnerMenuModifiersRoute
   '/owner/menu/preview': typeof OwnerMenuPreviewRoute
+  '/owner/receipts/$paymentId': typeof OwnerReceiptsPaymentIdRoute
   '/super-admin/restaurants/$restaurantId': typeof SuperAdminRestaurantsRestaurantIdRoute
   '/super-admin/restaurants/new': typeof SuperAdminRestaurantsNewRoute
+  '/api/analytics/': typeof ApiAnalyticsIndexRoute
   '/api/branches/': typeof ApiBranchesIndexRoute
   '/api/invitations/': typeof ApiInvitationsIndexRoute
+  '/api/payments/': typeof ApiPaymentsIndexRoute
   '/api/qr-codes/': typeof ApiQrCodesIndexRoute
   '/api/tables/': typeof ApiTablesIndexRoute
   '/owner/menu/': typeof OwnerMenuIndexRoute
   '/super-admin/restaurants/': typeof SuperAdminRestaurantsIndexRoute
+  '/api/guest/orders/$orderId': typeof ApiGuestOrdersOrderIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -397,82 +640,136 @@ export interface FileRouteTypes {
     | '/login'
     | '/owner'
     | '/super-admin'
+    | '/kitchen/dashboard'
+    | '/kitchen/login'
+    | '/order/$orderId'
     | '/owner/approvals'
     | '/owner/branches'
     | '/owner/dashboard'
+    | '/owner/kitchen'
+    | '/owner/payments'
+    | '/owner/reports'
     | '/owner/settings'
     | '/owner/staff'
+    | '/owner/subscription'
+    | '/owner/table-assignments'
     | '/owner/tables'
     | '/scan/$token'
+    | '/staff/dashboard'
+    | '/super-admin/audit-logs'
     | '/super-admin/dashboard'
+    | '/super-admin/plans'
+    | '/super-admin/subscriptions'
     | '/super-admin/users'
+    | '/order/'
     | '/owner/'
     | '/super-admin/'
     | '/api/admin/restaurants'
+    | '/api/admin/subscriptions'
+    | '/api/analytics/export'
+    | '/api/guest/cart-validate'
+    | '/api/guest/menu'
+    | '/api/guest/orders'
     | '/api/guest/scan'
     | '/api/guest/session'
     | '/api/guest/verify-location'
+    | '/api/kitchen/orders'
     | '/api/menu/availability'
     | '/api/menu/categories'
     | '/api/menu/images'
     | '/api/menu/items'
     | '/api/menu/modifiers'
     | '/api/menu/variants'
+    | '/api/owner/subscription'
+    | '/api/payments/receipt'
+    | '/api/payments/refund'
     | '/api/staff/sessions'
+    | '/kitchen/invite/$token'
     | '/owner/menu/availability'
     | '/owner/menu/categories'
     | '/owner/menu/items'
     | '/owner/menu/modifiers'
     | '/owner/menu/preview'
+    | '/owner/receipts/$paymentId'
     | '/super-admin/restaurants/$restaurantId'
     | '/super-admin/restaurants/new'
+    | '/api/analytics/'
     | '/api/branches/'
     | '/api/invitations/'
+    | '/api/payments/'
     | '/api/qr-codes/'
     | '/api/tables/'
     | '/owner/menu/'
     | '/super-admin/restaurants/'
+    | '/api/guest/orders/$orderId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/accept-invitation'
     | '/forgot-password'
     | '/login'
+    | '/kitchen/dashboard'
+    | '/kitchen/login'
+    | '/order/$orderId'
     | '/owner/approvals'
     | '/owner/branches'
     | '/owner/dashboard'
+    | '/owner/kitchen'
+    | '/owner/payments'
+    | '/owner/reports'
     | '/owner/settings'
     | '/owner/staff'
+    | '/owner/subscription'
+    | '/owner/table-assignments'
     | '/owner/tables'
     | '/scan/$token'
+    | '/staff/dashboard'
+    | '/super-admin/audit-logs'
     | '/super-admin/dashboard'
+    | '/super-admin/plans'
+    | '/super-admin/subscriptions'
     | '/super-admin/users'
+    | '/order'
     | '/owner'
     | '/super-admin'
     | '/api/admin/restaurants'
+    | '/api/admin/subscriptions'
+    | '/api/analytics/export'
+    | '/api/guest/cart-validate'
+    | '/api/guest/menu'
+    | '/api/guest/orders'
     | '/api/guest/scan'
     | '/api/guest/session'
     | '/api/guest/verify-location'
+    | '/api/kitchen/orders'
     | '/api/menu/availability'
     | '/api/menu/categories'
     | '/api/menu/images'
     | '/api/menu/items'
     | '/api/menu/modifiers'
     | '/api/menu/variants'
+    | '/api/owner/subscription'
+    | '/api/payments/receipt'
+    | '/api/payments/refund'
     | '/api/staff/sessions'
+    | '/kitchen/invite/$token'
     | '/owner/menu/availability'
     | '/owner/menu/categories'
     | '/owner/menu/items'
     | '/owner/menu/modifiers'
     | '/owner/menu/preview'
+    | '/owner/receipts/$paymentId'
     | '/super-admin/restaurants/$restaurantId'
     | '/super-admin/restaurants/new'
+    | '/api/analytics'
     | '/api/branches'
     | '/api/invitations'
+    | '/api/payments'
     | '/api/qr-codes'
     | '/api/tables'
     | '/owner/menu'
     | '/super-admin/restaurants'
+    | '/api/guest/orders/$orderId'
   id:
     | '__root__'
     | '/'
@@ -481,41 +778,68 @@ export interface FileRouteTypes {
     | '/login'
     | '/owner'
     | '/super-admin'
+    | '/kitchen/dashboard'
+    | '/kitchen/login'
+    | '/order/$orderId'
     | '/owner/approvals'
     | '/owner/branches'
     | '/owner/dashboard'
+    | '/owner/kitchen'
+    | '/owner/payments'
+    | '/owner/reports'
     | '/owner/settings'
     | '/owner/staff'
+    | '/owner/subscription'
+    | '/owner/table-assignments'
     | '/owner/tables'
     | '/scan/$token'
+    | '/staff/dashboard'
+    | '/super-admin/audit-logs'
     | '/super-admin/dashboard'
+    | '/super-admin/plans'
+    | '/super-admin/subscriptions'
     | '/super-admin/users'
+    | '/order/'
     | '/owner/'
     | '/super-admin/'
     | '/api/admin/restaurants'
+    | '/api/admin/subscriptions'
+    | '/api/analytics/export'
+    | '/api/guest/cart-validate'
+    | '/api/guest/menu'
+    | '/api/guest/orders'
     | '/api/guest/scan'
     | '/api/guest/session'
     | '/api/guest/verify-location'
+    | '/api/kitchen/orders'
     | '/api/menu/availability'
     | '/api/menu/categories'
     | '/api/menu/images'
     | '/api/menu/items'
     | '/api/menu/modifiers'
     | '/api/menu/variants'
+    | '/api/owner/subscription'
+    | '/api/payments/receipt'
+    | '/api/payments/refund'
     | '/api/staff/sessions'
+    | '/kitchen/invite/$token'
     | '/owner/menu/availability'
     | '/owner/menu/categories'
     | '/owner/menu/items'
     | '/owner/menu/modifiers'
     | '/owner/menu/preview'
+    | '/owner/receipts/$paymentId'
     | '/super-admin/restaurants/$restaurantId'
     | '/super-admin/restaurants/new'
+    | '/api/analytics/'
     | '/api/branches/'
     | '/api/invitations/'
+    | '/api/payments/'
     | '/api/qr-codes/'
     | '/api/tables/'
     | '/owner/menu/'
     | '/super-admin/restaurants/'
+    | '/api/guest/orders/$orderId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -525,20 +849,37 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OwnerRoute: typeof OwnerRouteWithChildren
   SuperAdminRoute: typeof SuperAdminRouteWithChildren
+  KitchenDashboardRoute: typeof KitchenDashboardRoute
+  KitchenLoginRoute: typeof KitchenLoginRoute
+  OrderOrderIdRoute: typeof OrderOrderIdRoute
   ScanTokenRoute: typeof ScanTokenRoute
+  StaffDashboardRoute: typeof StaffDashboardRoute
+  OrderIndexRoute: typeof OrderIndexRoute
   ApiAdminRestaurantsRoute: typeof ApiAdminRestaurantsRoute
+  ApiAdminSubscriptionsRoute: typeof ApiAdminSubscriptionsRoute
+  ApiAnalyticsExportRoute: typeof ApiAnalyticsExportRoute
+  ApiGuestCartValidateRoute: typeof ApiGuestCartValidateRoute
+  ApiGuestMenuRoute: typeof ApiGuestMenuRoute
+  ApiGuestOrdersRoute: typeof ApiGuestOrdersRouteWithChildren
   ApiGuestScanRoute: typeof ApiGuestScanRoute
   ApiGuestSessionRoute: typeof ApiGuestSessionRoute
   ApiGuestVerifyLocationRoute: typeof ApiGuestVerifyLocationRoute
+  ApiKitchenOrdersRoute: typeof ApiKitchenOrdersRoute
   ApiMenuAvailabilityRoute: typeof ApiMenuAvailabilityRoute
   ApiMenuCategoriesRoute: typeof ApiMenuCategoriesRoute
   ApiMenuImagesRoute: typeof ApiMenuImagesRoute
   ApiMenuItemsRoute: typeof ApiMenuItemsRoute
   ApiMenuModifiersRoute: typeof ApiMenuModifiersRoute
   ApiMenuVariantsRoute: typeof ApiMenuVariantsRoute
+  ApiOwnerSubscriptionRoute: typeof ApiOwnerSubscriptionRoute
+  ApiPaymentsReceiptRoute: typeof ApiPaymentsReceiptRoute
+  ApiPaymentsRefundRoute: typeof ApiPaymentsRefundRoute
   ApiStaffSessionsRoute: typeof ApiStaffSessionsRoute
+  KitchenInviteTokenRoute: typeof KitchenInviteTokenRoute
+  ApiAnalyticsIndexRoute: typeof ApiAnalyticsIndexRoute
   ApiBranchesIndexRoute: typeof ApiBranchesIndexRoute
   ApiInvitationsIndexRoute: typeof ApiInvitationsIndexRoute
+  ApiPaymentsIndexRoute: typeof ApiPaymentsIndexRoute
   ApiQrCodesIndexRoute: typeof ApiQrCodesIndexRoute
   ApiTablesIndexRoute: typeof ApiTablesIndexRoute
 }
@@ -587,6 +928,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kitchen/dashboard': {
+      id: '/kitchen/dashboard'
+      path: '/kitchen/dashboard'
+      fullPath: '/kitchen/dashboard'
+      preLoaderRoute: typeof KitchenDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/login': {
+      id: '/kitchen/login'
+      path: '/kitchen/login'
+      fullPath: '/kitchen/login'
+      preLoaderRoute: typeof KitchenLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order/': {
+      id: '/order/'
+      path: '/order'
+      fullPath: '/order/'
+      preLoaderRoute: typeof OrderIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order/$orderId': {
+      id: '/order/$orderId'
+      path: '/order/$orderId'
+      fullPath: '/order/$orderId'
+      preLoaderRoute: typeof OrderOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/owner/': {
       id: '/owner/'
       path: '/'
@@ -615,6 +984,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OwnerDashboardRouteImport
       parentRoute: typeof OwnerRoute
     }
+    '/owner/kitchen': {
+      id: '/owner/kitchen'
+      path: '/kitchen'
+      fullPath: '/owner/kitchen'
+      preLoaderRoute: typeof OwnerKitchenRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/payments': {
+      id: '/owner/payments'
+      path: '/payments'
+      fullPath: '/owner/payments'
+      preLoaderRoute: typeof OwnerPaymentsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/reports': {
+      id: '/owner/reports'
+      path: '/reports'
+      fullPath: '/owner/reports'
+      preLoaderRoute: typeof OwnerReportsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
     '/owner/settings': {
       id: '/owner/settings'
       path: '/settings'
@@ -627,6 +1017,20 @@ declare module '@tanstack/react-router' {
       path: '/staff'
       fullPath: '/owner/staff'
       preLoaderRoute: typeof OwnerStaffRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/subscription': {
+      id: '/owner/subscription'
+      path: '/subscription'
+      fullPath: '/owner/subscription'
+      preLoaderRoute: typeof OwnerSubscriptionRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/table-assignments': {
+      id: '/owner/table-assignments'
+      path: '/table-assignments'
+      fullPath: '/owner/table-assignments'
+      preLoaderRoute: typeof OwnerTableAssignmentsRouteImport
       parentRoute: typeof OwnerRoute
     }
     '/owner/tables': {
@@ -643,6 +1047,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScanTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/dashboard': {
+      id: '/staff/dashboard'
+      path: '/staff/dashboard'
+      fullPath: '/staff/dashboard'
+      preLoaderRoute: typeof StaffDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/super-admin/': {
       id: '/super-admin/'
       path: '/'
@@ -650,11 +1061,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminIndexRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/audit-logs': {
+      id: '/super-admin/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/super-admin/audit-logs'
+      preLoaderRoute: typeof SuperAdminAuditLogsRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/super-admin/dashboard': {
       id: '/super-admin/dashboard'
       path: '/dashboard'
       fullPath: '/super-admin/dashboard'
       preLoaderRoute: typeof SuperAdminDashboardRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/plans': {
+      id: '/super-admin/plans'
+      path: '/plans'
+      fullPath: '/super-admin/plans'
+      preLoaderRoute: typeof SuperAdminPlansRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/subscriptions': {
+      id: '/super-admin/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/super-admin/subscriptions'
+      preLoaderRoute: typeof SuperAdminSubscriptionsRouteImport
       parentRoute: typeof SuperAdminRoute
     }
     '/super-admin/users': {
@@ -671,11 +1103,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminRestaurantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/subscriptions': {
+      id: '/api/admin/subscriptions'
+      path: '/api/admin/subscriptions'
+      fullPath: '/api/admin/subscriptions'
+      preLoaderRoute: typeof ApiAdminSubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics/': {
+      id: '/api/analytics/'
+      path: '/api/analytics'
+      fullPath: '/api/analytics/'
+      preLoaderRoute: typeof ApiAnalyticsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics/export': {
+      id: '/api/analytics/export'
+      path: '/api/analytics/export'
+      fullPath: '/api/analytics/export'
+      preLoaderRoute: typeof ApiAnalyticsExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/branches/': {
       id: '/api/branches/'
       path: '/api/branches'
       fullPath: '/api/branches/'
       preLoaderRoute: typeof ApiBranchesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/guest/cart-validate': {
+      id: '/api/guest/cart-validate'
+      path: '/api/guest/cart-validate'
+      fullPath: '/api/guest/cart-validate'
+      preLoaderRoute: typeof ApiGuestCartValidateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/guest/menu': {
+      id: '/api/guest/menu'
+      path: '/api/guest/menu'
+      fullPath: '/api/guest/menu'
+      preLoaderRoute: typeof ApiGuestMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/guest/orders': {
+      id: '/api/guest/orders'
+      path: '/api/guest/orders'
+      fullPath: '/api/guest/orders'
+      preLoaderRoute: typeof ApiGuestOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/guest/scan': {
@@ -704,6 +1178,13 @@ declare module '@tanstack/react-router' {
       path: '/api/invitations'
       fullPath: '/api/invitations/'
       preLoaderRoute: typeof ApiInvitationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/kitchen/orders': {
+      id: '/api/kitchen/orders'
+      path: '/api/kitchen/orders'
+      fullPath: '/api/kitchen/orders'
+      preLoaderRoute: typeof ApiKitchenOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/menu/availability': {
@@ -748,6 +1229,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMenuVariantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/owner/subscription': {
+      id: '/api/owner/subscription'
+      path: '/api/owner/subscription'
+      fullPath: '/api/owner/subscription'
+      preLoaderRoute: typeof ApiOwnerSubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/payments/': {
+      id: '/api/payments/'
+      path: '/api/payments'
+      fullPath: '/api/payments/'
+      preLoaderRoute: typeof ApiPaymentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/payments/receipt': {
+      id: '/api/payments/receipt'
+      path: '/api/payments/receipt'
+      fullPath: '/api/payments/receipt'
+      preLoaderRoute: typeof ApiPaymentsReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/payments/refund': {
+      id: '/api/payments/refund'
+      path: '/api/payments/refund'
+      fullPath: '/api/payments/refund'
+      preLoaderRoute: typeof ApiPaymentsRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/qr-codes/': {
       id: '/api/qr-codes/'
       path: '/api/qr-codes'
@@ -767,6 +1276,13 @@ declare module '@tanstack/react-router' {
       path: '/api/tables'
       fullPath: '/api/tables/'
       preLoaderRoute: typeof ApiTablesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/invite/$token': {
+      id: '/kitchen/invite/$token'
+      path: '/kitchen/invite/$token'
+      fullPath: '/kitchen/invite/$token'
+      preLoaderRoute: typeof KitchenInviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/owner/menu/': {
@@ -811,6 +1327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OwnerMenuPreviewRouteImport
       parentRoute: typeof OwnerRoute
     }
+    '/owner/receipts/$paymentId': {
+      id: '/owner/receipts/$paymentId'
+      path: '/receipts/$paymentId'
+      fullPath: '/owner/receipts/$paymentId'
+      preLoaderRoute: typeof OwnerReceiptsPaymentIdRouteImport
+      parentRoute: typeof OwnerRoute
+    }
     '/super-admin/restaurants/': {
       id: '/super-admin/restaurants/'
       path: '/restaurants'
@@ -832,6 +1355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminRestaurantsNewRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/api/guest/orders/$orderId': {
+      id: '/api/guest/orders/$orderId'
+      path: '/$orderId'
+      fullPath: '/api/guest/orders/$orderId'
+      preLoaderRoute: typeof ApiGuestOrdersOrderIdRouteImport
+      parentRoute: typeof ApiGuestOrdersRoute
+    }
   }
 }
 
@@ -839,8 +1369,13 @@ interface OwnerRouteChildren {
   OwnerApprovalsRoute: typeof OwnerApprovalsRoute
   OwnerBranchesRoute: typeof OwnerBranchesRoute
   OwnerDashboardRoute: typeof OwnerDashboardRoute
+  OwnerKitchenRoute: typeof OwnerKitchenRoute
+  OwnerPaymentsRoute: typeof OwnerPaymentsRoute
+  OwnerReportsRoute: typeof OwnerReportsRoute
   OwnerSettingsRoute: typeof OwnerSettingsRoute
   OwnerStaffRoute: typeof OwnerStaffRoute
+  OwnerSubscriptionRoute: typeof OwnerSubscriptionRoute
+  OwnerTableAssignmentsRoute: typeof OwnerTableAssignmentsRoute
   OwnerTablesRoute: typeof OwnerTablesRoute
   OwnerIndexRoute: typeof OwnerIndexRoute
   OwnerMenuAvailabilityRoute: typeof OwnerMenuAvailabilityRoute
@@ -848,6 +1383,7 @@ interface OwnerRouteChildren {
   OwnerMenuItemsRoute: typeof OwnerMenuItemsRoute
   OwnerMenuModifiersRoute: typeof OwnerMenuModifiersRoute
   OwnerMenuPreviewRoute: typeof OwnerMenuPreviewRoute
+  OwnerReceiptsPaymentIdRoute: typeof OwnerReceiptsPaymentIdRoute
   OwnerMenuIndexRoute: typeof OwnerMenuIndexRoute
 }
 
@@ -855,8 +1391,13 @@ const OwnerRouteChildren: OwnerRouteChildren = {
   OwnerApprovalsRoute: OwnerApprovalsRoute,
   OwnerBranchesRoute: OwnerBranchesRoute,
   OwnerDashboardRoute: OwnerDashboardRoute,
+  OwnerKitchenRoute: OwnerKitchenRoute,
+  OwnerPaymentsRoute: OwnerPaymentsRoute,
+  OwnerReportsRoute: OwnerReportsRoute,
   OwnerSettingsRoute: OwnerSettingsRoute,
   OwnerStaffRoute: OwnerStaffRoute,
+  OwnerSubscriptionRoute: OwnerSubscriptionRoute,
+  OwnerTableAssignmentsRoute: OwnerTableAssignmentsRoute,
   OwnerTablesRoute: OwnerTablesRoute,
   OwnerIndexRoute: OwnerIndexRoute,
   OwnerMenuAvailabilityRoute: OwnerMenuAvailabilityRoute,
@@ -864,13 +1405,17 @@ const OwnerRouteChildren: OwnerRouteChildren = {
   OwnerMenuItemsRoute: OwnerMenuItemsRoute,
   OwnerMenuModifiersRoute: OwnerMenuModifiersRoute,
   OwnerMenuPreviewRoute: OwnerMenuPreviewRoute,
+  OwnerReceiptsPaymentIdRoute: OwnerReceiptsPaymentIdRoute,
   OwnerMenuIndexRoute: OwnerMenuIndexRoute,
 }
 
 const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 
 interface SuperAdminRouteChildren {
+  SuperAdminAuditLogsRoute: typeof SuperAdminAuditLogsRoute
   SuperAdminDashboardRoute: typeof SuperAdminDashboardRoute
+  SuperAdminPlansRoute: typeof SuperAdminPlansRoute
+  SuperAdminSubscriptionsRoute: typeof SuperAdminSubscriptionsRoute
   SuperAdminUsersRoute: typeof SuperAdminUsersRoute
   SuperAdminIndexRoute: typeof SuperAdminIndexRoute
   SuperAdminRestaurantsRestaurantIdRoute: typeof SuperAdminRestaurantsRestaurantIdRoute
@@ -879,7 +1424,10 @@ interface SuperAdminRouteChildren {
 }
 
 const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminAuditLogsRoute: SuperAdminAuditLogsRoute,
   SuperAdminDashboardRoute: SuperAdminDashboardRoute,
+  SuperAdminPlansRoute: SuperAdminPlansRoute,
+  SuperAdminSubscriptionsRoute: SuperAdminSubscriptionsRoute,
   SuperAdminUsersRoute: SuperAdminUsersRoute,
   SuperAdminIndexRoute: SuperAdminIndexRoute,
   SuperAdminRestaurantsRestaurantIdRoute:
@@ -892,6 +1440,18 @@ const SuperAdminRouteWithChildren = SuperAdminRoute._addFileChildren(
   SuperAdminRouteChildren,
 )
 
+interface ApiGuestOrdersRouteChildren {
+  ApiGuestOrdersOrderIdRoute: typeof ApiGuestOrdersOrderIdRoute
+}
+
+const ApiGuestOrdersRouteChildren: ApiGuestOrdersRouteChildren = {
+  ApiGuestOrdersOrderIdRoute: ApiGuestOrdersOrderIdRoute,
+}
+
+const ApiGuestOrdersRouteWithChildren = ApiGuestOrdersRoute._addFileChildren(
+  ApiGuestOrdersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcceptInvitationRoute: AcceptInvitationRoute,
@@ -899,20 +1459,37 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OwnerRoute: OwnerRouteWithChildren,
   SuperAdminRoute: SuperAdminRouteWithChildren,
+  KitchenDashboardRoute: KitchenDashboardRoute,
+  KitchenLoginRoute: KitchenLoginRoute,
+  OrderOrderIdRoute: OrderOrderIdRoute,
   ScanTokenRoute: ScanTokenRoute,
+  StaffDashboardRoute: StaffDashboardRoute,
+  OrderIndexRoute: OrderIndexRoute,
   ApiAdminRestaurantsRoute: ApiAdminRestaurantsRoute,
+  ApiAdminSubscriptionsRoute: ApiAdminSubscriptionsRoute,
+  ApiAnalyticsExportRoute: ApiAnalyticsExportRoute,
+  ApiGuestCartValidateRoute: ApiGuestCartValidateRoute,
+  ApiGuestMenuRoute: ApiGuestMenuRoute,
+  ApiGuestOrdersRoute: ApiGuestOrdersRouteWithChildren,
   ApiGuestScanRoute: ApiGuestScanRoute,
   ApiGuestSessionRoute: ApiGuestSessionRoute,
   ApiGuestVerifyLocationRoute: ApiGuestVerifyLocationRoute,
+  ApiKitchenOrdersRoute: ApiKitchenOrdersRoute,
   ApiMenuAvailabilityRoute: ApiMenuAvailabilityRoute,
   ApiMenuCategoriesRoute: ApiMenuCategoriesRoute,
   ApiMenuImagesRoute: ApiMenuImagesRoute,
   ApiMenuItemsRoute: ApiMenuItemsRoute,
   ApiMenuModifiersRoute: ApiMenuModifiersRoute,
   ApiMenuVariantsRoute: ApiMenuVariantsRoute,
+  ApiOwnerSubscriptionRoute: ApiOwnerSubscriptionRoute,
+  ApiPaymentsReceiptRoute: ApiPaymentsReceiptRoute,
+  ApiPaymentsRefundRoute: ApiPaymentsRefundRoute,
   ApiStaffSessionsRoute: ApiStaffSessionsRoute,
+  KitchenInviteTokenRoute: KitchenInviteTokenRoute,
+  ApiAnalyticsIndexRoute: ApiAnalyticsIndexRoute,
   ApiBranchesIndexRoute: ApiBranchesIndexRoute,
   ApiInvitationsIndexRoute: ApiInvitationsIndexRoute,
+  ApiPaymentsIndexRoute: ApiPaymentsIndexRoute,
   ApiQrCodesIndexRoute: ApiQrCodesIndexRoute,
   ApiTablesIndexRoute: ApiTablesIndexRoute,
 }

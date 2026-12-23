@@ -345,6 +345,7 @@ export type Database = {
           latitude: number;
           longitude: number;
           name: string;
+          ordering_enabled: boolean;
           restaurant_id: string;
           status: string;
           timezone: string;
@@ -359,6 +360,7 @@ export type Database = {
           latitude: number;
           longitude: number;
           name: string;
+          ordering_enabled?: boolean;
           restaurant_id: string;
           status?: string;
           timezone?: string;
@@ -372,6 +374,7 @@ export type Database = {
           latitude?: number;
           longitude?: number;
           name?: string;
+          ordering_enabled?: boolean;
           restaurant_id?: string;
           status?: string;
           timezone?: string;
@@ -500,6 +503,249 @@ export type Database = {
           status?: string;
           table_id?: string;
           token_hash?: string;
+        };
+        Relationships: [];
+      };
+      restaurant_staff: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          email: string;
+          full_name: string;
+          id: string;
+          must_change_password: boolean;
+          restaurant_id: string;
+          staff_role: string;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          email: string;
+          full_name: string;
+          id?: string;
+          must_change_password?: boolean;
+          restaurant_id: string;
+          staff_role: string;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          email?: string;
+          full_name?: string;
+          id?: string;
+          must_change_password?: boolean;
+          restaurant_id?: string;
+          staff_role?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      staff_activity_logs: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          branch_id: string | null;
+          created_at: string;
+          entity_id: string | null;
+          entity_type: string;
+          id: string;
+          metadata: Json;
+          restaurant_id: string;
+          staff_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          branch_id?: string | null;
+          created_at?: string;
+          entity_id?: string | null;
+          entity_type: string;
+          id?: string;
+          metadata?: Json;
+          restaurant_id: string;
+          staff_id?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          branch_id?: string | null;
+          created_at?: string;
+          entity_id?: string | null;
+          entity_type?: string;
+          id?: string;
+          metadata?: Json;
+          restaurant_id?: string;
+          staff_id?: string | null;
+        };
+        Relationships: [];
+      };
+      staff_branch_access: {
+        Row: {
+          branch_id: string;
+          created_at: string;
+          id: string;
+          restaurant_id: string;
+          staff_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          created_at?: string;
+          id?: string;
+          restaurant_id: string;
+          staff_id: string;
+        };
+        Update: {
+          branch_id?: string;
+          created_at?: string;
+          id?: string;
+          restaurant_id?: string;
+          staff_id?: string;
+        };
+        Relationships: [];
+      };
+      staff_invitations: {
+        Row: {
+          accepted_at: string | null;
+          branch_id: string;
+          created_at: string;
+          created_by: string | null;
+          email: string;
+          expires_at: string;
+          id: string;
+          restaurant_id: string;
+          revoked_at: string | null;
+          staff_role: string;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          branch_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          email: string;
+          expires_at: string;
+          id?: string;
+          restaurant_id: string;
+          revoked_at?: string | null;
+          staff_role: string;
+          token_hash: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          branch_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          email?: string;
+          expires_at?: string;
+          id?: string;
+          restaurant_id?: string;
+          revoked_at?: string | null;
+          staff_role?: string;
+          token_hash?: string;
+        };
+        Relationships: [];
+      };
+      staff_table_assignments: {
+        Row: {
+          assigned_at: string;
+          assigned_by: string | null;
+          branch_id: string;
+          id: string;
+          is_primary: boolean;
+          restaurant_id: string;
+          staff_id: string;
+          status: string;
+          table_id: string;
+          unassigned_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_at?: string;
+          assigned_by?: string | null;
+          branch_id: string;
+          id?: string;
+          is_primary?: boolean;
+          restaurant_id: string;
+          staff_id: string;
+          status?: string;
+          table_id: string;
+          unassigned_at?: string | null;
+        };
+        Update: {
+          assigned_at?: string;
+          assigned_by?: string | null;
+          branch_id?: string;
+          id?: string;
+          is_primary?: boolean;
+          restaurant_id?: string;
+          staff_id?: string;
+          status?: string;
+          table_id?: string;
+          unassigned_at?: string | null;
+        };
+        Relationships: [];
+      };
+      restaurant_subscriptions: {
+        Row: {
+          assigned_by: string | null;
+          billing_cycle: string;
+          cancel_reason: string | null;
+          cancelled_at: string | null;
+          created_at: string;
+          current_period_end: string;
+          current_period_start: string;
+          grace_period_ends_at: string | null;
+          id: string;
+          plan_id: string;
+          restaurant_id: string;
+          status: string;
+          trial_ends_at: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_by?: string | null;
+          billing_cycle?: string;
+          cancel_reason?: string | null;
+          cancelled_at?: string | null;
+          created_at?: string;
+          current_period_end: string;
+          current_period_start?: string;
+          grace_period_ends_at?: string | null;
+          id?: string;
+          plan_id: string;
+          restaurant_id: string;
+          status?: string;
+          trial_ends_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          assigned_by?: string | null;
+          billing_cycle?: string;
+          cancel_reason?: string | null;
+          cancelled_at?: string | null;
+          created_at?: string;
+          current_period_end?: string;
+          current_period_start?: string;
+          grace_period_ends_at?: string | null;
+          id?: string;
+          plan_id?: string;
+          restaurant_id?: string;
+          status?: string;
+          trial_ends_at?: string | null;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -675,6 +921,122 @@ export type Database = {
         };
         Relationships: [];
       };
+      payments: {
+        Row: {
+          amount: number;
+          amount_received: number;
+          branch_id: string;
+          change_amount: number;
+          created_at: string;
+          id: string;
+          idempotency_key: string;
+          order_id: string;
+          payment_method: string;
+          payment_status: string;
+          receipt_number: string;
+          received_at: string;
+          received_by: string | null;
+          refund_reason: string | null;
+          refunded_amount: number;
+          refunded_at: string | null;
+          refunded_by: string | null;
+          restaurant_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          amount_received: number;
+          branch_id: string;
+          change_amount?: number;
+          created_at?: string;
+          id?: string;
+          idempotency_key: string;
+          order_id: string;
+          payment_method: string;
+          payment_status?: string;
+          receipt_number: string;
+          received_at?: string;
+          received_by?: string | null;
+          refund_reason?: string | null;
+          refunded_amount?: number;
+          refunded_at?: string | null;
+          refunded_by?: string | null;
+          restaurant_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          amount_received?: number;
+          branch_id?: string;
+          change_amount?: number;
+          created_at?: string;
+          id?: string;
+          idempotency_key?: string;
+          order_id?: string;
+          payment_method?: string;
+          payment_status?: string;
+          receipt_number?: string;
+          received_at?: string;
+          received_by?: string | null;
+          refund_reason?: string | null;
+          refunded_amount?: number;
+          refunded_at?: string | null;
+          refunded_by?: string | null;
+          restaurant_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      payment_transactions: {
+        Row: {
+          amount: number;
+          amount_received: number | null;
+          branch_id: string;
+          change_amount: number | null;
+          created_at: string;
+          id: string;
+          order_id: string;
+          payment_id: string;
+          payment_method: string;
+          performed_by: string | null;
+          reason: string | null;
+          restaurant_id: string;
+          transaction_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          amount_received?: number | null;
+          branch_id: string;
+          change_amount?: number | null;
+          created_at?: string;
+          id?: string;
+          order_id: string;
+          payment_id: string;
+          payment_method: string;
+          performed_by?: string | null;
+          reason?: string | null;
+          restaurant_id: string;
+          transaction_type: string;
+        };
+        Update: {
+          amount?: number;
+          amount_received?: number | null;
+          branch_id?: string;
+          change_amount?: number | null;
+          created_at?: string;
+          id?: string;
+          order_id?: string;
+          payment_id?: string;
+          payment_method?: string;
+          performed_by?: string | null;
+          reason?: string | null;
+          restaurant_id?: string;
+          transaction_type?: string;
+        };
+        Relationships: [];
+      };
       platform_admin_bootstrap: {
         Row: {
           consumed_at: string | null;
@@ -807,10 +1169,14 @@ export type Database = {
           created_by: string;
           email: string;
           id: string;
+          logo_url: string | null;
           name: string;
+          ordering_enabled: boolean;
           phone: string | null;
+          service_charge_percent: number;
           slug: string;
           status: string;
+          tax_rate_percent: number;
           updated_at: string;
         };
         ComputedFields: never;
@@ -820,10 +1186,14 @@ export type Database = {
           created_by: string;
           email: string;
           id?: string;
+          logo_url?: string | null;
           name: string;
+          ordering_enabled?: boolean;
           phone?: string | null;
+          service_charge_percent?: number;
           slug: string;
           status?: string;
+          tax_rate_percent?: number;
           updated_at?: string;
         };
         Update: {
@@ -832,11 +1202,358 @@ export type Database = {
           created_by?: string;
           email?: string;
           id?: string;
+          logo_url?: string | null;
           name?: string;
+          ordering_enabled?: boolean;
           phone?: string | null;
+          service_charge_percent?: number;
           slug?: string;
           status?: string;
+          tax_rate_percent?: number;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      order_status_history: {
+        Row: {
+          branch_id: string;
+          changed_by: string | null;
+          created_at: string;
+          id: string;
+          new_status: string;
+          order_id: string;
+          previous_status: string | null;
+          reason: string | null;
+          restaurant_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          changed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          new_status: string;
+          order_id: string;
+          previous_status?: string | null;
+          reason?: string | null;
+          restaurant_id: string;
+        };
+        Update: {
+          branch_id?: string;
+          changed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          new_status?: string;
+          order_id?: string;
+          previous_status?: string | null;
+          reason?: string | null;
+          restaurant_id?: string;
+        };
+        Relationships: [];
+      };
+      orders: {
+        Row: {
+          branch_id: string;
+          created_at: string;
+          customer_note: string | null;
+          guest_session_id: string;
+          id: string;
+          idempotency_key: string;
+          order_number: string;
+          payment_method: string;
+          payment_status: string;
+          placed_at: string;
+          restaurant_id: string;
+          service_charge: number;
+          status: string;
+          subtotal: number;
+          table_id: string;
+          tax_amount: number;
+          total_amount: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch_id: string;
+          created_at?: string;
+          customer_note?: string | null;
+          guest_session_id: string;
+          id?: string;
+          idempotency_key: string;
+          order_number: string;
+          payment_method: string;
+          payment_status?: string;
+          placed_at?: string;
+          restaurant_id: string;
+          service_charge?: number;
+          status?: string;
+          subtotal: number;
+          table_id: string;
+          tax_amount?: number;
+          total_amount: number;
+          updated_at?: string;
+        };
+        Update: {
+          branch_id?: string;
+          created_at?: string;
+          customer_note?: string | null;
+          guest_session_id?: string;
+          id?: string;
+          idempotency_key?: string;
+          order_number?: string;
+          payment_method?: string;
+          payment_status?: string;
+          placed_at?: string;
+          restaurant_id?: string;
+          service_charge?: number;
+          status?: string;
+          subtotal?: number;
+          table_id?: string;
+          tax_amount?: number;
+          total_amount?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      order_items: {
+        Row: {
+          base_unit_price: number;
+          created_at: string;
+          id: string;
+          item_name_snapshot: string;
+          line_total: number;
+          menu_item_id: string;
+          modifier_unit_total: number;
+          order_id: string;
+          pricing_mode_snapshot: string;
+          quantity: number;
+          restaurant_id: string;
+          special_instructions: string | null;
+          unit_price: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          base_unit_price: number;
+          created_at?: string;
+          id?: string;
+          item_name_snapshot: string;
+          line_total: number;
+          menu_item_id: string;
+          modifier_unit_total?: number;
+          order_id: string;
+          pricing_mode_snapshot: string;
+          quantity: number;
+          restaurant_id: string;
+          special_instructions?: string | null;
+          unit_price: number;
+        };
+        Update: {
+          base_unit_price?: number;
+          created_at?: string;
+          id?: string;
+          item_name_snapshot?: string;
+          line_total?: number;
+          menu_item_id?: string;
+          modifier_unit_total?: number;
+          order_id?: string;
+          pricing_mode_snapshot?: string;
+          quantity?: number;
+          restaurant_id?: string;
+          special_instructions?: string | null;
+          unit_price?: number;
+        };
+        Relationships: [];
+      };
+      order_item_variants: {
+        Row: {
+          created_at: string;
+          id: string;
+          item_variant_id: string;
+          order_item_id: string;
+          restaurant_id: string;
+          unit_price_snapshot: number;
+          variant_name_snapshot: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          item_variant_id: string;
+          order_item_id: string;
+          restaurant_id: string;
+          unit_price_snapshot: number;
+          variant_name_snapshot: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          item_variant_id?: string;
+          order_item_id?: string;
+          restaurant_id?: string;
+          unit_price_snapshot?: number;
+          variant_name_snapshot?: string;
+        };
+        Relationships: [];
+      };
+      order_item_modifiers: {
+        Row: {
+          additional_price_snapshot: number;
+          created_at: string;
+          group_name_snapshot: string;
+          id: string;
+          modifier_group_id: string;
+          modifier_option_id: string;
+          option_name_snapshot: string;
+          order_item_id: string;
+          restaurant_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          additional_price_snapshot: number;
+          created_at?: string;
+          group_name_snapshot: string;
+          id?: string;
+          modifier_group_id: string;
+          modifier_option_id: string;
+          option_name_snapshot: string;
+          order_item_id: string;
+          restaurant_id: string;
+        };
+        Update: {
+          additional_price_snapshot?: number;
+          created_at?: string;
+          group_name_snapshot?: string;
+          id?: string;
+          modifier_group_id?: string;
+          modifier_option_id?: string;
+          option_name_snapshot?: string;
+          order_item_id?: string;
+          restaurant_id?: string;
+        };
+        Relationships: [];
+      };
+      subscription_payments: {
+        Row: {
+          billing_cycle: string;
+          created_at: string;
+          id: string;
+          idempotency_key: string;
+          payment_method: string;
+          payment_reference: string;
+          plan_id: string;
+          proof_note: string | null;
+          rejection_reason: string | null;
+          restaurant_id: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          status: string;
+          submitted_amount_pkr: number;
+          submitted_at: string;
+          submitted_by: string | null;
+          subscription_id: string;
+          updated_at: string;
+          verified_amount_pkr: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          billing_cycle: string;
+          created_at?: string;
+          id?: string;
+          idempotency_key: string;
+          payment_method?: string;
+          payment_reference: string;
+          plan_id: string;
+          proof_note?: string | null;
+          rejection_reason?: string | null;
+          restaurant_id: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          submitted_amount_pkr: number;
+          submitted_at?: string;
+          submitted_by?: string | null;
+          subscription_id: string;
+          updated_at?: string;
+          verified_amount_pkr?: number | null;
+        };
+        Update: {
+          billing_cycle?: string;
+          created_at?: string;
+          id?: string;
+          idempotency_key?: string;
+          payment_method?: string;
+          payment_reference?: string;
+          plan_id?: string;
+          proof_note?: string | null;
+          rejection_reason?: string | null;
+          restaurant_id?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          submitted_amount_pkr?: number;
+          submitted_at?: string;
+          submitted_by?: string | null;
+          subscription_id?: string;
+          updated_at?: string;
+          verified_amount_pkr?: number | null;
+        };
+        Relationships: [];
+      };
+      subscription_plans: {
+        Row: {
+          code: string;
+          created_at: string;
+          description: string | null;
+          features: Json;
+          grace_period_days: number;
+          id: string;
+          is_active: boolean;
+          max_branches: number;
+          max_menu_items: number;
+          max_staff: number;
+          max_tables: number;
+          monthly_price_pkr: number;
+          name: string;
+          trial_days: number;
+          updated_at: string;
+          yearly_price_pkr: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          description?: string | null;
+          features?: Json;
+          grace_period_days?: number;
+          id?: string;
+          is_active?: boolean;
+          max_branches?: number;
+          max_menu_items?: number;
+          max_staff?: number;
+          max_tables?: number;
+          monthly_price_pkr: number;
+          name: string;
+          trial_days?: number;
+          updated_at?: string;
+          yearly_price_pkr: number;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          description?: string | null;
+          features?: Json;
+          grace_period_days?: number;
+          id?: string;
+          is_active?: boolean;
+          max_branches?: number;
+          max_menu_items?: number;
+          max_staff?: number;
+          max_tables?: number;
+          monthly_price_pkr?: number;
+          name?: string;
+          trial_days?: number;
+          updated_at?: string;
+          yearly_price_pkr?: number;
         };
         Relationships: [];
       };
@@ -902,6 +1619,86 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
+      collect_cash_payment: {
+        Args: {
+          p_actor_id: string;
+          p_amount_received: number;
+          p_idempotency_key: string;
+          p_order_id: string;
+          p_payment_method: string;
+          p_receipt_number: string;
+          p_restaurant_id: string;
+        };
+        Returns: {
+          deduplicated: boolean;
+          payment_id: string;
+        }[];
+      };
+      create_guest_order: {
+        Args: {
+          p_branch_id: string;
+          p_customer_note: string | null;
+          p_guest_session_id: string;
+          p_idempotency_key: string;
+          p_items: Json;
+          p_order_number: string;
+          p_payment_method: string;
+          p_restaurant_id: string;
+          p_service_charge: number;
+          p_subtotal: number;
+          p_table_id: string;
+          p_tax_amount: number;
+          p_total_amount: number;
+        };
+        Returns: {
+          deduplicated: boolean;
+          order_id: string;
+        }[];
+      };
+      refund_cash_payment: {
+        Args: {
+          p_actor_id: string;
+          p_payment_id: string;
+          p_reason: string;
+          p_refund_amount: number;
+          p_restaurant_id: string;
+        };
+        Returns: {
+          new_payment_status: string;
+          payment_id: string;
+          total_refunded: number;
+        }[];
+      };
+      review_subscription_payment: {
+        Args: {
+          p_admin_id: string;
+          p_decision: string;
+          p_payment_id: string;
+          p_rejection_reason?: string | null;
+          p_verified_amount?: number | null;
+        };
+        Returns: {
+          new_status: string;
+          payment_id: string;
+          subscription_id: string;
+        }[];
+      };
+      transition_order_status: {
+        Args: {
+          p_actor_id: string;
+          p_expected_current_status?: string | null;
+          p_new_status: string;
+          p_order_id: string;
+          p_reason?: string | null;
+          p_restaurant_id: string;
+        };
+        Returns: {
+          new_status: string;
+          order_id: string;
+          previous_status: string;
+          updated_at: string;
+        }[];
+      };
       create_manager_invitation: {
         Args: {
           p_actor_id: string;
@@ -911,6 +1708,19 @@ export type Database = {
           p_token_hash: string;
         };
         Returns: string;
+      };
+      get_restaurant_analytics: {
+        Args: {
+          p_branch_id?: string | null;
+          p_end_at?: string;
+          p_granularity?: string;
+          p_prev_end_at?: string;
+          p_prev_start_at?: string;
+          p_restaurant_id: string;
+          p_start_at?: string;
+          p_timezone?: string;
+        };
+        Returns: Json;
       };
       has_restaurant_role: {
         Args: { p_restaurant_id: string; p_roles: string[] };

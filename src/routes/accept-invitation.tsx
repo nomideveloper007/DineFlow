@@ -25,6 +25,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { RoleBadge } from "@/components/shared/status-badge";
 import { ErrorAlert, SupabaseSetupBanner } from "@/components/shared/page-states";
 import {
@@ -407,8 +408,7 @@ function AcceptInvitationScreen() {
                                   <FormItem>
                                     <FormLabel>Create password</FormLabel>
                                     <FormControl>
-                                      <Input
-                                        type="password"
+                                      <PasswordInput
                                         autoComplete="new-password"
                                         placeholder="Min. 8 characters"
                                         {...field}
@@ -426,8 +426,7 @@ function AcceptInvitationScreen() {
                                   <FormItem>
                                     <FormLabel>Confirm password</FormLabel>
                                     <FormControl>
-                                      <Input
-                                        type="password"
+                                      <PasswordInput
                                         autoComplete="new-password"
                                         placeholder="Repeat password"
                                         {...field}
@@ -483,8 +482,7 @@ function AcceptInvitationScreen() {
                                 <FormItem>
                                   <FormLabel>Password</FormLabel>
                                   <FormControl>
-                                    <Input
-                                      type="password"
+                                    <PasswordInput
                                       autoComplete="current-password"
                                       placeholder="Enter your password"
                                       {...field}

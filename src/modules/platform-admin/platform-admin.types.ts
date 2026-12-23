@@ -7,6 +7,12 @@ export interface PlatformDashboardMetrics {
   pendingRestaurants: number;
   inactiveRestaurants: number;
   totalBranches: number;
+  trialSubscriptions: number;
+  activeSubscriptions: number;
+  pastDueSubscriptions: number;
+  expiredSubscriptions: number;
+  pendingPaymentVerifications: number;
+  monthlyRecurringRevenuePkr: number;
   recentActivity: Array<
     AuditLogEntry & {
       restaurantName: string | null;

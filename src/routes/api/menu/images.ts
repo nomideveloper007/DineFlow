@@ -14,7 +14,8 @@ export const Route = createFileRoute("/api/menu/images")({
           const formData = await request.formData();
           const restaurantId = String(formData.get("restaurantId") ?? "");
           const scopeRaw = String(formData.get("scope") ?? "items");
-          const scope = scopeRaw === "categories" ? "categories" : "items";
+          const scope =
+            scopeRaw === "categories" ? "categories" : scopeRaw === "logos" ? "logos" : "items";
           const replaceImageUrl = formData.get("replaceImageUrl");
           const file = formData.get("file");
 

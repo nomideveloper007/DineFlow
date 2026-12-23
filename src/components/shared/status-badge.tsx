@@ -3,6 +3,7 @@ import type {
   BranchStatus,
   CustomerSessionStatus,
   InvitationStatus,
+  OrderPaymentStatus,
   QrTokenStatus,
   RestaurantRole,
   RestaurantStatus,
@@ -15,6 +16,10 @@ const STATUS_STYLES: Record<string, string> = {
   accepted: "border-emerald-200 bg-emerald-50 text-emerald-700",
   verified: "border-emerald-200 bg-emerald-50 text-emerald-700",
   staff_approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  paid: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  partially_refunded: "border-amber-200 bg-amber-50 text-amber-700",
+  refunded: "border-rose-200 bg-rose-50 text-rose-700",
+  void: "border-slate-200 bg-slate-100 text-slate-600",
   pending: "border-amber-200 bg-amber-50 text-amber-700",
   pending_verification: "border-blue-200 bg-blue-50 text-blue-700",
   pending_staff_approval: "border-amber-200 bg-amber-50 text-amber-700",
@@ -33,6 +38,10 @@ const DOT_STYLES: Record<string, string> = {
   accepted: "bg-emerald-500",
   verified: "bg-emerald-500",
   staff_approved: "bg-emerald-500",
+  paid: "bg-emerald-500",
+  partially_refunded: "bg-amber-500",
+  refunded: "bg-rose-500",
+  void: "bg-slate-400",
   pending: "bg-amber-500",
   pending_verification: "bg-blue-500",
   pending_staff_approval: "bg-amber-500",
@@ -57,7 +66,8 @@ export function StatusBadge({
     | TableStatus
     | QrTokenStatus
     | CustomerSessionStatus
-    | SessionVerificationStatus;
+    | SessionVerificationStatus
+    | OrderPaymentStatus;
   className?: string | undefined;
 }) {
   const pillStyle = STATUS_STYLES[status] ?? STATUS_STYLES["inactive"];

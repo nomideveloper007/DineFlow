@@ -6,10 +6,13 @@ import {
   Ban,
   Building2,
   CheckCircle2,
+  Clock,
+  CreditCard,
   Plus,
   Store,
   Users,
 } from "lucide-react";
+import { formatCurrency } from "@/lib/validation/price";
 import { Button } from "@/components/ui/button";
 import {
   DashboardLoadingSkeleton,
@@ -98,6 +101,33 @@ function SuperAdminDashboardScreen() {
           value={stats.totalBranches}
           hint="Configured across all tenants"
           icon={Building2}
+        />
+        <StatCard
+          label="Monthly Recurring Revenue"
+          value={formatCurrency(stats.monthlyRecurringRevenuePkr)}
+          hint={`${stats.activeSubscriptions} active subscriptions`}
+          icon={CreditCard}
+          accentClassName="bg-blue-50 text-blue-600"
+        />
+        <StatCard
+          label="Trial Restaurants"
+          value={stats.trialSubscriptions}
+          hint="Active trial workspaces"
+          icon={Clock}
+          accentClassName="bg-amber-50 text-amber-600"
+        />
+        <StatCard
+          label="Expired / Past Due"
+          value={stats.expiredSubscriptions + stats.pastDueSubscriptions}
+          hint={`${stats.pastDueSubscriptions} past due · ${stats.expiredSubscriptions} expired/cancelled`}
+          icon={Ban}
+          accentClassName="bg-rose-50 text-rose-600"
+        />
+        <StatCard
+          label="Pending Payment Reviews"
+          value={stats.pendingPaymentVerifications}
+          hint="Manual subscription proofs awaiting approval"
+          icon={Activity}
         />
       </div>
 

@@ -38,6 +38,42 @@ export type ModifierSelectionType = "single" | "multiple";
 
 export type DietaryLabel = "vegetarian" | "vegan" | "spicy" | "gluten_free" | "contains_nuts";
 
+export type OrderStatus =
+  | "placed"
+  | "confirmed"
+  | "preparing"
+  | "ready"
+  | "served"
+  | "cancelled";
+
+export type OrderPaymentMethod = "cash_at_table" | "cash_at_counter";
+
+export type OrderPaymentStatus = "pending" | "paid" | "void" | "refunded" | "partially_refunded";
+
+export type PaymentTransactionType = "collection" | "cash_refund";
+
+export type SubscriptionBillingCycle = "monthly" | "yearly";
+
+export type SubscriptionStatus =
+  | "trialing"
+  | "active"
+  | "past_due"
+  | "suspended"
+  | "cancelled"
+  | "expired";
+
+export type SubscriptionPaymentMethod = "bank_transfer" | "cash_deposit" | "manual_invoice";
+
+export type SubscriptionPaymentStatus = "pending_verification" | "approved" | "rejected";
+
+export type StaffRole =
+  | "waiter"
+  | "floor_staff"
+  | "kitchen_staff"
+  | "kitchen_manager"
+  | "cashier"
+  | "restaurant_manager";
+
 export interface AuthenticatedUser {
   id: string;
   email: string;

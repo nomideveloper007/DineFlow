@@ -18,7 +18,7 @@ describe("Phase 3 — Menu Validation, Exact Currency & Image Security Unit Test
   it("parses and formats exact 2-decimal currency without floating-point drift", () => {
     expect(parsePriceToCents("19.99")).toBe(1999);
     expect(centsToNumericPrice(1999)).toBe(19.99);
-    expect(formatCurrency(12.5)).toBe("$12.50");
+    expect(formatCurrency(12.5)).toBe("PKR 12.50");
 
     expect(nonNegativePriceSchema.safeParse("14.95").success).toBe(true);
     expect(nonNegativePriceSchema.safeParse("-1.00").success).toBe(false);

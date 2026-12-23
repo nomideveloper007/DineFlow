@@ -22,6 +22,9 @@ export async function getPlatformDashboardStats(
     branchesRes,
     recentRestaurantsRes,
     recentAuditRes,
+    subscriptionsRes,
+    plansRes,
+    pendingPaymentsRes,
   ] = await Promise.all([
     supabaseAdmin.from("restaurants").select("id", { count: "exact", head: true }),
     supabaseAdmin
@@ -52,7 +55,13 @@ export async function getPlatformDashboardStats(
         "id, restaurant_id, actor_id, action, entity_type, entity_id, metadata, created_at, restaurants ( name )",
       )
       .order("created_at", { ascending: false })
-      .limit(12),
+      .limit(20),
+    supabaseAdmin.from("restaurant_subscriptions").select("plan_id, billing_cycle, status"),
+    supabaseAdmin.from("subscription_plans").select("id, monthly_price_pkr, yearly_price_pkr"),
+    supabaseAdmin
+      .from("subscription_payments")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending_verification"),
   ]);
 
   const auditRows = (recentAuditRes.data ?? []) as unknown as Array<{
@@ -101,6 +110,33 @@ export async function getPlatformDashboardStats(
     createdAt: r.created_at,
   }));
 
+  const planPriceMap = new Map(
+    (plansRes.data ?? []).map((p) => [
+      p.id,
+      { monthly: Number(p.monthly_price_pkr), yearly: Number(p.yearly_price_pkr) },
+    ]),
+  );
+  let trialSubscriptions = 0;
+  let activeSubscriptions = 0;
+  let pastDueSubscriptions = 0;
+  let expiredSubscriptions = 0;
+  let monthlyRecurringRevenuePkr = 0;
+
+  for (const sub of subscriptionsRes.data ?? []) {
+    if (sub.status === "trialing") trialSubscriptions += 1;
+    else if (sub.status === "active") {
+      activeSubscriptions += 1;
+      const prices = planPriceMap.get(sub.plan_id);
+      if (prices) {
+        monthlyRecurringRevenuePkr +=
+          sub.billing_cycle === "yearly" ? prices.yearly / 12 : prices.monthly;
+      }
+    } else if (sub.status === "past_due") pastDueSubscriptions += 1;
+    else if (sub.status === "expired" || sub.status === "cancelled" || sub.status === "suspended") {
+      expiredSubscriptions += 1;
+    }
+  }
+
   return {
     totalRestaurants: totalRes.count ?? 0,
     activeRestaurants: activeRes.count ?? 0,
@@ -108,6 +144,12 @@ export async function getPlatformDashboardStats(
     pendingRestaurants: pendingRes.count ?? 0,
     inactiveRestaurants: inactiveRes.count ?? 0,
     totalBranches: branchesRes.count ?? 0,
+    trialSubscriptions,
+    activeSubscriptions,
+    pastDueSubscriptions,
+    expiredSubscriptions,
+    pendingPaymentVerifications: pendingPaymentsRes.count ?? 0,
+    monthlyRecurringRevenuePkr: Number(monthlyRecurringRevenuePkr.toFixed(2)),
     recentRestaurants,
     recentActivity: auditRows.map((row) => ({
       id: row.id,

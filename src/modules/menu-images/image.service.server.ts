@@ -18,7 +18,7 @@ import {
 } from "./image.types";
 
 const restaurantIdSchema = z.string().uuid("Invalid restaurant ID.");
-const scopeSchema = z.enum(["items", "categories"]).default("items");
+const scopeSchema = z.enum(["items", "categories", "logos"]).default("items");
 
 export interface MenuImageStorageAdapter {
   upload(
@@ -135,7 +135,7 @@ export async function uploadMenuImage(
   request: Request | null | undefined,
   input: {
     restaurantId: string;
-    scope?: "items" | "categories" | undefined;
+    scope?: "items" | "categories" | "logos" | undefined;
     bytes: Uint8Array;
     declaredMimeType: string;
     replaceImageUrl?: string | null | undefined;

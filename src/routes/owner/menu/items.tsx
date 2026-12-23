@@ -178,6 +178,13 @@ function MenuItemsScreen() {
     setDialogOpen(true);
   };
 
+  const getAuthHeader = async (): Promise<Record<string, string>> => {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  };
+
   const handleImageFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !restaurantId) return;
@@ -191,9 +198,11 @@ function MenuItemsScreen() {
       if (imageUrl) formData.append("replaceImageUrl", imageUrl);
       formData.append("file", file);
 
+      const authHeaders = await getAuthHeader();
       const res = await fetch("/api/menu/images", {
         method: "POST",
         credentials: "same-origin",
+        headers: authHeaders,
         body: formData,
       });
       const payload = (await res.json()) as
@@ -216,10 +225,14 @@ function MenuItemsScreen() {
   const handleRemoveImage = async () => {
     if (!imageUrl || !restaurantId) return;
     try {
+      const authHeaders = await getAuthHeader();
       await fetch("/api/menu/images", {
         method: "DELETE",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...authHeaders,
+        },
         body: JSON.stringify({ restaurantId, imageUrlOrPath: imageUrl }),
       });
     } catch {
@@ -708,7 +721,7 @@ function MenuItemsScreen() {
 
                 {pricingMode === "fixed" ? (
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-foreground">Base Price ($)</label>
+                    <label className="text-xs font-semibold text-foreground">Base Price (PKR)</label>
                     <Input
                       type="number"
                       step="0.01"

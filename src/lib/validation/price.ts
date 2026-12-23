@@ -19,7 +19,7 @@ export function centsToNumericPrice(cents: number): number {
   return Number((cents / 100).toFixed(2));
 }
 
-export function formatCurrency(price: number, currencySymbol = "$"): string {
+export function formatCurrency(price: number, currencySymbol = "PKR "): string {
   const cents = Math.round(price * 100);
   const sign = cents < 0 ? "-" : "";
   const abs = Math.abs(cents);
